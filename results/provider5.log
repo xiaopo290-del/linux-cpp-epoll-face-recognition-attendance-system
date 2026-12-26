@@ -1,0 +1,15 @@
+-rwxrwxr-x 1 hzj hzj 2947848 12月 24 23:36 build/official5
+obama2
+cosine=0.967357 euclidean=0.356078
+cosine136=0.892566 cosine128=0.963981
+obama3
+cosine=0.972368 euclidean=0.328109
+cosine136=0.998421 cosine128=0.970779
+biden
+cosine=0.813863 euclidean=0.852956
+cosine136=0.994358 cosine128=0.820128
+0930e3aa8cae5920329c0c8cbc6a2ab70f47b0e67b432875beaa95cbf7e741f6  samples/obama.jpg
+a7efcc907375274796f39646510704aa86672d59f6d5469d69af3c85590976a6  samples/obama2.jpg
+76ac6bf97c36dc2da0ad16a537d6a5ac1b10f48d49aac29a0cca9a17cdbc3ca3  samples/obama3.jpg
+3c17508bb91554c637a2eabddfae790e5bb1caba93130814fc2ac50be9760c4c  samples/biden.jpg
+ls: 无法访问 '/dev/video*': 没有那个文件或目录

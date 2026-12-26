@@ -1,0 +1,9 @@
+--obama2
+cosine136=0.892566 cosine128=0.963981 euclidean128=0.372138
+dlib_threshold_match
+--obama3
+cosine136=0.998421 cosine128=0.970779 euclidean128=0.337833
+dlib_threshold_match
+--biden
+cosine136=0.994358 cosine128=0.820128 euclidean128=0.833324
+dlib_threshold_reject

@@ -30,3 +30,6 @@ target_link_libraries(face_extract PRIVATE vision)
 
 add_executable(lfw_eval src/lfw_eval.cpp)
 target_link_libraries(lfw_eval PRIVATE vision)
+
+add_executable(official5 EXCLUDE_FROM_ALL src/official5.cpp)
+target_link_libraries(official5 PRIVATE vision)
