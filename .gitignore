@@ -1,0 +1,29 @@
+# Local MySQL instance, face features and build products
+/.state/
+/.deps/
+/build/
+/cmake-build-*/
+
+# Downloaded models and photographs
+/models/
+/samples/
+/test_images/
+/lfw/
+*.dat
+*.npy
+*.npz
+*.tgz
+*.tar.gz
+*.bz2
+*.zip
+
+# Local study materials and generated files
+/error-experience/
+__pycache__/
+*.py[cod]
+.env
+.env.*
+/.idea/
+/.vscode/
+/check5.csv
+/check_jitter.csv
