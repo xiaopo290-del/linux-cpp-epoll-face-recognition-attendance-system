@@ -9,3 +9,4 @@ struct Feature {
 void load_models();
 Feature extract(const std::vector<unsigned char>& bytes);
 float cosine(const Feature& a, const Feature& b, bool landmarks);
+float euclidean128(const Feature& a, const Feature& b);

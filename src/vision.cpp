@@ -56,6 +56,8 @@ Feature extract(const std::vector<unsigned char>& bytes) {
     return out;
 }
 
+float euclidean128(const Feature& a,const Feature& b) { double sum=0; for(size_t i=0;i<a.embedding.size();i++){double d=a.embedding[i]-b.embedding[i];sum+=d*d;} return static_cast<float>(std::sqrt(sum)); }
+
 float cosine(const Feature& a,const Feature& b,bool landmarks) {
     const float* p=landmarks?a.points.data():a.embedding.data();
     const float* q=landmarks?b.points.data():b.embedding.data();

@@ -27,6 +27,7 @@ public:
 static bool set_nonblock(int fd){int flags=fcntl(fd,F_GETFL,0);return flags>=0&&fcntl(fd,F_SETFL,flags|O_NONBLOCK)==0;}
 static void close_epoll(int ep,int fd){epoll_ctl(ep,EPOLL_CTL_DEL,fd,nullptr);close(fd);}
 static void reply_and_close(int ep,int fd,Type type,const std::string& value){try{send_all(fd,frame(type,value));}catch(...){}close_epoll(ep,fd);}
+static void reply_worker_fd(int fd,Type type,const std::string& value){try{send_all(fd,frame(type,value));}catch(...){}close(fd);}
 int main(int argc,char**argv){
     int port=argc>1?std::atoi(argv[1]):9090; int listen_fd=socket(AF_INET,SOCK_STREAM|SOCK_CLOEXEC,0); if(listen_fd<0){perror("socket");return 1;}
     int one=1; setsockopt(listen_fd,SOL_SOCKET,SO_REUSEADDR,&one,sizeof one); sockaddr_in addr{}; addr.sin_family=AF_INET; addr.sin_port=htons(port); addr.sin_addr.s_addr=htonl(INADDR_ANY);
@@ -44,7 +45,7 @@ int main(int argc,char**argv){
             if(!buffers.count(fd))continue;
             Train t{}; try { if(!parse(buffers[fd],t)) continue; } catch(...){buffers.erase(fd);reply_and_close(ep,fd,FAIL,"bad TLV");continue;}
             std::string value(t.value,t.value+t.length); Type type=static_cast<Type>(t.type);
-            if(type==IMAGE_REGISTER||type==IMAGE_UPLOAD){std::string payload=std::move(value);auto b=std::move(buffers[fd]);buffers.erase(fd);epoll_ctl(ep,EPOLL_CTL_DEL,fd,nullptr);try{pool.push([ep,fd,payload=std::move(payload)]{reply_and_close(ep,fd,SUCCESS,"long command accepted: "+std::to_string(payload.size()));});}catch(...){close(fd);} }
+            if(type==IMAGE_REGISTER||type==IMAGE_UPLOAD){std::string payload=std::move(value);int worker_fd=dup(fd);buffers.erase(fd);close_epoll(ep,fd);if(worker_fd<0)continue;try{pool.push([worker_fd,payload=std::move(payload)]{reply_worker_fd(worker_fd,SUCCESS,"long command accepted: "+std::to_string(payload.size()));});}catch(...){close(worker_fd);} }
             else if(type==PING) reply_and_close(ep,fd,SUCCESS,"pong");
             else reply_and_close(ep,fd,SUCCESS,"short command accepted: "+value);
         }
