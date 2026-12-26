@@ -1,0 +1,84 @@
+{
+  "nodes": [
+    {
+      "id": "v0.1",
+      "title": "TCP and TLV framing",
+      "label": "TCP framing",
+      "gain": "Ping protocol",
+      "risk": "Blocking reads",
+      "change": "Set up CMake, a Linux TCP listener, an epoll loop, a two-worker pool and a ping client. Each [type-length-value frame](include/protocol.hpp) starts with an 8-byte header containing two 32-bit integers in network byte order.",
+      "benefit": "A small request and reply made it possible to check the network path before testing recognition.",
+      "limit": "The first server waited for a complete frame in a blocking read. One client sending only part of a header could stall every other client. Image commands still returned placeholder replies."
+    },
+    {
+      "id": "v0.2",
+      "title": "MySQL accounts and attendance records",
+      "label": "MySQL accounts",
+      "gain": "Account schema",
+      "risk": "Shared connection",
+      "change": "Defined [tables](sql/schema.sql) for users, feature file paths and check-in times. The client began reading the reply header before reading its declared payload.",
+      "benefit": "Registration and password-check helpers had a persistent account model. The client could read a short reply such as `pong` without waiting for a full buffer.",
+      "limit": "The database prototype shared a single connection. The ping client could verify communication, but it could not yet register a face or write a check-in."
+    },
+    {
+      "id": "v0.3",
+      "title": "Nonblocking epoll and partial reads",
+      "label": "Nonblocking epoll",
+      "gain": "Buffered reads",
+      "risk": "Half-close data loss",
+      "change": "Made the sockets nonblocking and kept unfinished frames in a buffer for each connection. The event loop could return to other clients when a read ran out of data.",
+      "benefit": "With one peer paused halfway through a frame, 200 other client requests completed.",
+      "limit": "Early cleanup logic could discard buffered data when a peer closed its sending side. The final [network regression](scripts/verify.py) explicitly covers this case."
+    },
+    {
+      "id": "v0.4",
+      "title": "Face descriptors and distance rules",
+      "label": "Face descriptors",
+      "gain": "Metric comparison",
+      "risk": "Only 3 test pairs",
+      "change": "Extended the [68-point pipeline](src/vision.cpp) to report Euclidean distance alongside cosine similarity. Added a [five-point dlib comparison](src/official5.cpp). The 68 landmarks give 136 coordinates for face geometry. The ResNet model produces a separate 128-value descriptor for matching.",
+      "benefit": "A [known different-person pair](results/provider68.log) scored 0.833324 in Euclidean distance and 0.820128 in cosine similarity. The distance rule correctly rejected the pair. The rule `cosine > 0.6` accepted it.",
+      "limit": "Three public test pairs could check the expected decisions, but could provide little evidence about the overall error rate. The two pipelines also differ in preprocessing."
+    },
+    {
+      "id": "v0.5",
+      "title": "Repeatable LFW evaluation",
+      "label": "LFW evaluator",
+      "gain": "Balanced sampling",
+      "risk": "Merged failure types",
+      "change": "Built an [LFW evaluator](src/lfw_eval.cpp) that reads the image indices in the pair list, caches descriptors and writes one row per pair. The [runner](scripts/lfw.sh) splits work across four processes and merges rows in pair order.",
+      "benefit": "Sampling both classes in every fold fixed an early mistake. Taking only the first rows of a fold selected same-person pairs exclusively.",
+      "limit": "A pair receives no score if either photo contains zero or multiple detected faces. The C++ output combines those cases under `face_count`."
+    },
+    {
+      "id": "v0.6",
+      "title": "Worker pool and attendance service",
+      "label": "Attendance service",
+      "gain": "Single socket owner",
+      "risk": "Synchronous queries",
+      "change": "Connected enrollment, login, photo upload, matching and attendance writes in the [server](src/server.cpp). The event loop removes a completed image request from epoll and transfers its socket to one worker. The [database layer](src/db.cpp) opens a separate connection for each operation.",
+      "benefit": "Two workers can decode images and detect faces concurrently. Each request has one socket owner, the queue holds at most 32 waiting jobs, and workers release the queue lock before processing images.",
+      "limit": "Shared ResNet inference runs under a mutex. Login and history queries can still slow the event loop when MySQL responds slowly. The full command-line workflow arrived in v0.7."
+    },
+    {
+      "id": "v0.7",
+      "title": "End-to-end regression and 300 pairs",
+      "label": "Regression suite",
+      "gain": "Restart verified",
+      "risk": "Only 300 pairs",
+      "change": "Completed the [client](src/client.cpp) and added a [temporary MySQL test instance](scripts/verify-vm.sh). Tests now verify permissions, rejected check-ins, database rows, administrative edits and feature reload after a restart.",
+      "benefit": "The [regression log](results/verification.log) shows 12 photo check-ins from six clients with 12 distinct record IDs, 100 ping requests during the same run and a successful 1:N lookup after restart. The [300-pair sample](results/lfw300.csv) yielded 269 correct decisions, one false rejection and 30 unscored pairs.",
+      "limit": "The sample contained no false accepts. Only 136 different-person pairs were scored, so the sample could easily miss rare errors."
+    },
+    {
+      "id": "v0.8",
+      "title": "Full LFW evaluation and reference comparison",
+      "label": "6,000 LFW pairs",
+      "gain": "16 false accepts found",
+      "risk": "609 unscored pairs",
+      "change": "Evaluated all 6,000 LFW pairs with the project’s C++ pipeline. Added a [Python dlib control](scripts/lfw_control.py), [per-fold results](results/by_fold.csv) and [checks for invalid evaluation files](scripts/test_audit.py).",
+      "benefit": "All 300 original rows matched the full rerun exactly. The additional 5,700 pairs exposed 16 false accepts and 39 more false rejections. The [review list](results/review_cases.csv) identifies each error and unscored pair.",
+      "limit": "LFW measures pair verification. A deployment would need separate tests for gallery search, camera capture, spoof resistance and real attendance conditions."
+    }
+  ]
+}

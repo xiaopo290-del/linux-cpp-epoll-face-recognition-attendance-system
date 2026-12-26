@@ -1,0 +1,32 @@
+images 7701
+250 ok 232 failed 18 seconds 18
+500 ok 464 failed 36 seconds 34
+750 ok 696 failed 54 seconds 50
+1000 ok 937 failed 63 seconds 67
+1250 ok 1168 failed 82 seconds 84
+1500 ok 1400 failed 100 seconds 101
+1750 ok 1633 failed 117 seconds 117
+2000 ok 1854 failed 146 seconds 133
+2250 ok 2091 failed 159 seconds 149
+2500 ok 2329 failed 171 seconds 166
+2750 ok 2551 failed 199 seconds 181
+3000 ok 2782 failed 218 seconds 197
+3250 ok 3014 failed 236 seconds 213
+3500 ok 3246 failed 254 seconds 229
+3750 ok 3475 failed 275 seconds 245
+4000 ok 3710 failed 290 seconds 261
+4250 ok 3940 failed 310 seconds 278
+4500 ok 4168 failed 332 seconds 293
+4750 ok 4394 failed 356 seconds 309
+5000 ok 4631 failed 369 seconds 325
+5250 ok 4870 failed 380 seconds 342
+5500 ok 5106 failed 394 seconds 358
+5750 ok 5336 failed 414 seconds 373
+6000 ok 5569 failed 431 seconds 389
+6250 ok 5803 failed 447 seconds 405
+6500 ok 6036 failed 464 seconds 421
+6750 ok 6269 failed 481 seconds 437
+7000 ok 6508 failed 492 seconds 453
+7250 ok 6746 failed 504 seconds 469
+7500 ok 6980 failed 520 seconds 485
+{"images": 7701, "encoded": 7167, "failed": 534, "pairs": 6000, "missing_pairs": 767, "eu_confusion": {"11": 2548, "10": 50, "01": 14, "00": 2621}, "cos_confusion": {"11": 2598, "10": 0, "01": 2635, "00": 0}, "eu_accuracy_scored": 0.9877699216510606, "cos_accuracy_scored": 0.4964647429772597, "seconds": 598}

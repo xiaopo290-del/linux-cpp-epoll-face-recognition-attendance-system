@@ -1,0 +1,10 @@
+jitters,a,b,same,distance,match,seconds_four_images
+0,obama,obama2,1,0.345734901,1,2.08
+0,obama,obama3,1,0.332100983,1,2.08
+0,obama,biden,0,0.840175196,0,2.08
+10,obama,obama2,1,0.363008268,1,16.64
+10,obama,obama3,1,0.306604243,1,16.64
+10,obama,biden,0,0.856653846,0,16.64
+100,obama,obama2,1,0.351176236,1,145.20
+100,obama,obama3,1,0.306221605,1,145.20
+100,obama,biden,0,0.855358365,0,145.20

@@ -1,0 +1,26 @@
+-- Configuring done
+-- Generating done
+-- Build files have been written to: ~/face-attendance-lab/build
+Consolidate compiler generated dependencies of target face_client
+Consolidate compiler generated dependencies of target vision
+[ 18%] Built target face_client
+[ 36%] Built target vision
+Consolidate compiler generated dependencies of target face_extract
+Consolidate compiler generated dependencies of target face_server
+[ 54%] Built target face_extract
+[ 81%] Built target face_server
+Consolidate compiler generated dependencies of target lfw_eval
+[100%] Built target lfw_eval
+VERSION()
+8.0.28-0ubuntu4
+MySQL ready
+ready 127.0.0.1:19093 cached=0 rule=euclidean
+200 split pings, 32 threads, stalled peer and half-close OK
+500 worker failures returned, fd counts 6 6
+registration, duplicate, login, roles, mismatched photo OK
+12 concurrent real image jobs + 100 pings, 6 rows each, 12 unique IDs, query/edit OK
+graceful stop OK
+ready 127.0.0.1:19093 cached=2 rule=euclidean
+restart and 1:N hit ae83dd56e
+graceful stop OK
+PASS
