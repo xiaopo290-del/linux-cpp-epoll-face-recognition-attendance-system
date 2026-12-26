@@ -27,3 +27,6 @@ add_executable(face_client src/client.cpp)
 target_link_libraries(face_client PRIVATE ${CV})
 add_executable(face_extract src/face_extract.cpp)
 target_link_libraries(face_extract PRIVATE vision)
+
+add_executable(lfw_eval src/lfw_eval.cpp)
+target_link_libraries(lfw_eval PRIVATE vision)
