@@ -1,0 +1,60 @@
+Consolidate compiler generated dependencies of target vision
+[ 25%] Building CXX object CMakeFiles/vision.dir/src/vision.cpp.o
+[ 50%] Linking CXX static library libvision.a
+[ 50%] Built target vision
+Consolidate compiler generated dependencies of target face_extract
+[ 75%] Linking CXX executable face_extract
+[100%] Built target face_extract
+cosine136=0.989278 cosine128=0.835334 euclidean128=0.832413
+dlib_threshold_reject
+-- Configuring done
+-- Generating done
+-- Build files have been written to: ~/face-attendance-lab/asan
+Consolidate compiler generated dependencies of target face_client
+Consolidate compiler generated dependencies of target vision
+[ 15%] Built target face_client
+[ 30%] Built target vision
+Consolidate compiler generated dependencies of target test_io
+Consolidate compiler generated dependencies of target face_server
+[ 46%] Built target test_io
+[ 53%] Linking CXX executable face_server
+Consolidate compiler generated dependencies of target face_extract
+[ 69%] Built target face_extract
+Consolidate compiler generated dependencies of target lfw_eval
+[ 76%] Linking CXX executable lfw_eval
+[ 92%] Built target face_server
+[100%] Built target lfw_eval
+poll timeout + delayed drain: 262144 bytes OK
+VERSION()
+8.0.28-0ubuntu4
+MySQL ready
+VERSION()
+8.0.28-0ubuntu4
+MySQL ready
+ready 127.0.0.1:19093 cached=0 rule=euclidean
+strict server/client ports and file size OK
+200 split pings, 32 threads, stalled peer and half-close OK
+anonymous scan concurrency cap OK
+TLV >1000, early passwords, bad token, >4 MiB, large PNG, >16KiB half-close + empty gallery OK
+idle timeout 20.04s OK
+500 invalid uploads: decoded/rejected busy 426 74 fd counts 7 7
+mysql error 1644
+post-rename transaction rollback and file cleanup OK
+concurrent same-name registration + preflight rejection OK
+42 concurrent authenticated uploads, queue full replies 8 OK
+registration, duplicate, login, roles, mismatched photo OK
+edit invalid/missing/unchanged/unauthorized OK
+12 concurrent real image jobs + 100 pings, 6 rows each, 12 unique IDs, query/edit OK
+graceful stop OK
+ready 127.0.0.1:19093 cached=2 rule=euclidean
+restart and 1:N hit a78aa8a67
+graceful stop OK
+ready 127.0.0.1:19093 cached=2 rule=cosine
+explicit --pdf-cosine OK
+graceful stop OK
+skip missing or corrupt feature id=3
+skip missing or corrupt feature id=5
+ready 127.0.0.1:19093 cached=0 rule=euclidean
+corrupt feature isolation OK
+graceful stop OK
+PASS

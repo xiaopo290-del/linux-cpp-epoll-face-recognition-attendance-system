@@ -19,15 +19,26 @@ if ! "${admin[@]}" -e "SELECT 1" >/dev/null 2>&1; then
   fi
   mysqld "${opts[@]}" --daemonize
 fi
+renew=0
 if [[ ! -s .state/pass ]]; then
+  renew=1
   python3 -c 'import secrets;print(secrets.token_hex(24))' > .state/pass
 fi
 source scripts/env.sh
+[[ "$FACE_PASS" =~ ^[0-9a-f]{48}$ ]] || { echo 'Invalid application secret file' >&2; exit 1; }
 "${admin[@]}" <<SQL
 SELECT VERSION();
 CREATE DATABASE IF NOT EXISTS face_lab CHARACTER SET utf8mb4;
 CREATE USER IF NOT EXISTS 'face_app'@'localhost' IDENTIFIED BY '$FACE_PASS';
 GRANT SELECT,INSERT,UPDATE,DELETE ON face_lab.* TO 'face_app'@'localhost';
 SQL
+if ((renew)); then
+  "${admin[@]}" <<SQL
+ALTER USER 'face_app'@'localhost' IDENTIFIED BY '$FACE_PASS';
+SQL
+fi
 "${admin[@]}" face_lab < sql/schema.sql
+if [[ $("${admin[@]}" -NB -e "SELECT IS_NULLABLE FROM information_schema.columns WHERE table_schema='face_lab' AND table_name='attendance' AND column_name='check_time'") == YES ]]; then
+  "${admin[@]}" face_lab -e 'ALTER TABLE attendance MODIFY check_time TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP'
+fi
 echo "MySQL ready"

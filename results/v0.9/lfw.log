@@ -1,0 +1,35 @@
+Consolidate compiler generated dependencies of target vision
+[ 50%] Built target vision
+[100%] Built target lfw_eval
+[ 50%] Built target vision
+Consolidate compiler generated dependencies of target official5
+[ 75%] Linking CXX executable official5
+[100%] Built target official5
+cosine=1 euclidean=0
+test_bad_inputs (__main__.Check) ... ok
+test_counts (__main__.Check) ... ok
+test_status (__main__.Check) ... ok
+test_ties (__main__.Check) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.215s
+
+OK
+status {'ok': 5391, 'face_count': 609}
+total 6000 valid 5391 failed 609
+match_distance
+TP TN FP FN 2631 2704 16 40
+correct / scored 5335 5391 correct / attempted 5335 6000
+mismatch 112 Janica_Kostelic	1	2
+unique cached images: 463
+LFW finished 300
+status {'ok': 270, 'multi_face': 20, 'zero_face': 10}
+total 300 valid 270 failed 30
+match_distance
+TP TN FP FN 133 136 0 1
+correct / scored 269 270 correct / attempted 269 300
+mismatch 4208 Arnold_Schwarzenegger	8	31
+match_cosine
+TP TN FP FN 134 0 136 0
+correct / scored 134 270 correct / attempted 134 300
+decisions matching 300

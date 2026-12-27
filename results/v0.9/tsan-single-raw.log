@@ -1,0 +1,102 @@
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=2831)
+  Cycle in lock order graph: M1295 (0x7ffff2204340) => M1296 (0x7b1000004c40) => M1295
+
+  Mutex M1296 acquired here while holding mutex M1295 in main thread:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:4240 (libtsan.so.0+0x53908)
+    #1 CPLAcquireMutex <null> (libgdal.so.30+0xf5b8ba)
+    #2 read_image(char const*) ~/face-attendance-lab/src/face_extract.cpp:7 (face_extract+0x466a8c)
+    #3 main ~/face-attendance-lab/src/face_extract.cpp:11 (face_extract+0x466d7e)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M1295 acquired here while holding mutex M1296 in main thread:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:4240 (libtsan.so.0+0x53908)
+    #1 CPLCreateOrAcquireMutexEx <null> (libgdal.so.30+0xf5bb46)
+    #2 read_image(char const*) ~/face-attendance-lab/src/face_extract.cpp:7 (face_extract+0x466a8c)
+    #3 main ~/face-attendance-lab/src/face_extract.cpp:11 (face_extract+0x466d7e)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) (~/face-attendance-lab/.deps/usr/lib/libgdal.so.30+0xf5b8ba) in CPLAcquireMutex
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=2831)
+  Cycle in lock order graph: M1295 (0x7ffff2204340) => M1296 (0x7b1000004c40) => M1295
+
+  Mutex M1296 acquired here while holding mutex M1295 in main thread:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:4240 (libtsan.so.0+0x53908)
+    #1 CPLAcquireMutex <null> (libgdal.so.30+0xf5b8ba)
+    #2 read_image(char const*) ~/face-attendance-lab/src/face_extract.cpp:7 (face_extract+0x466a8c)
+    #3 main ~/face-attendance-lab/src/face_extract.cpp:11 (face_extract+0x466d7e)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M1295 acquired here while holding mutex M1296 in main thread:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:4240 (libtsan.so.0+0x53908)
+    #1 CPLCreateOrAcquireMutexEx <null> (libgdal.so.30+0xf5bb46)
+    #2 read_image(char const*) ~/face-attendance-lab/src/face_extract.cpp:7 (face_extract+0x466a8c)
+    #3 main ~/face-attendance-lab/src/face_extract.cpp:11 (face_extract+0x466d7e)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) (~/face-attendance-lab/.deps/usr/lib/libgdal.so.30+0xf5b8ba) in CPLAcquireMutex
+==================
+cosine136=0.989278 cosine128=0.835334 euclidean128=0.832413
+dlib_threshold_reject
+ThreadSanitizer: reported 2 warnings
+setarch_rc=66
+	linux-vdso.so.1 (0x00007ffda7fa5000)
+	libtsan.so.0 => /lib/x86_64-linux-gnu/libtsan.so.0 (0x00007e1f29a00000)
+	libdlib.so.19 => ~/face-attendance-lab/.deps/usr/lib/x86_64-linux-gnu/libdlib.so.19 (0x00007e1f2a606000)
+	libblas.so.3 => ~/face-attendance-lab/.deps/usr/lib/x86_64-linux-gnu/blas/libblas.so.3 (0x00007e1f2a560000)
+	liblapack.so.3 => ~/face-attendance-lab/.deps/usr/lib/x86_64-linux-gnu/lapack/liblapack.so.3 (0x00007e1f29200000)
+	libopencv_highgui.so.4.5d => ~/face-attendance-lab/.deps/usr/lib/x86_64-linux-gnu/libopencv_highgui.so.4.5d (0x00007e1f299ce000)
+	libopencv_videoio.so.4.5d => ~/face-attendance-lab/.deps/usr/lib/x86_64-linux-gnu/libopencv_videoio.so.4.5d (0x00007e1f29948000)
+	libopencv_imgcodecs.so.4.5d => ~/face-attendance-lab/.deps/usr/lib/x86_64-linux-gnu/libopencv_imgcodecs.so.4.5d (0x00007e1f291a7000)
+	libopencv_imgproc.so.4.5d => ~/face-attendance-lab/.deps/usr/lib/x86_64-linux-gnu/libopencv_imgproc.so.4.5d (0x00007e1f28c00000)
+	libopencv_core.so.4.5d => ~/face-attendance-lab/.deps/usr/lib/x86_64-linux-gnu/libopencv_core.so.4.5d (0x00007e1f28800000)
+FATAL: ThreadSanitizer: unexpected memory mapping 0x77a6e26ae000-0x77a6e2b00000
+FATAL: ThreadSanitizer: unexpected memory mapping 0x7782a9cae000-0x7782aa100000
+FATAL: ThreadSanitizer: unexpected memory mapping 0x724a700ae000-0x724a70500000
+FATAL: ThreadSanitizer: unexpected memory mapping 0x7660bf2ae000-0x7660bf700000
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=2852)
+  Cycle in lock order graph: M1295 (0x7ef174404340) => M1296 (0x7b1000004c40) => M1295
+
+  Mutex M1296 acquired here while holding mutex M1295 in main thread:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:4240 (libtsan.so.0+0x53908)
+    #1 CPLAcquireMutex <null> (libgdal.so.30+0xf5b8ba)
+    #2 read_image(char const*) ~/face-attendance-lab/src/face_extract.cpp:7 (face_extract+0x466a8c)
+    #3 main ~/face-attendance-lab/src/face_extract.cpp:11 (face_extract+0x466d7e)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M1295 acquired here while holding mutex M1296 in main thread:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:4240 (libtsan.so.0+0x53908)
+    #1 CPLCreateOrAcquireMutexEx <null> (libgdal.so.30+0xf5bb46)
+    #2 read_image(char const*) ~/face-attendance-lab/src/face_extract.cpp:7 (face_extract+0x466a8c)
+    #3 main ~/face-attendance-lab/src/face_extract.cpp:11 (face_extract+0x466d7e)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) (~/face-attendance-lab/.deps/usr/lib/libgdal.so.30+0xf5b8ba) in CPLAcquireMutex
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=2852)
+  Cycle in lock order graph: M1295 (0x7ef174404340) => M1296 (0x7b1000004c40) => M1295
+
+  Mutex M1296 acquired here while holding mutex M1295 in main thread:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:4240 (libtsan.so.0+0x53908)
+    #1 CPLAcquireMutex <null> (libgdal.so.30+0xf5b8ba)
+    #2 read_image(char const*) ~/face-attendance-lab/src/face_extract.cpp:7 (face_extract+0x466a8c)
+    #3 main ~/face-attendance-lab/src/face_extract.cpp:11 (face_extract+0x466d7e)
+
+    Hint: use TSAN_OPTIONS=second_deadlock_stack=1 to get more informative warning message
+
+  Mutex M1295 acquired here while holding mutex M1296 in main thread:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:4240 (libtsan.so.0+0x53908)
+    #1 CPLCreateOrAcquireMutexEx <null> (libgdal.so.30+0xf5bb46)
+    #2 read_image(char const*) ~/face-attendance-lab/src/face_extract.cpp:7 (face_extract+0x466a8c)
+    #3 main ~/face-attendance-lab/src/face_extract.cpp:11 (face_extract+0x466d7e)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) (~/face-attendance-lab/.deps/usr/lib/libgdal.so.30+0xf5b8ba) in CPLAcquireMutex
+==================
+cosine136=0.989278 cosine128=0.835334 euclidean128=0.832413
+dlib_threshold_reject
+ThreadSanitizer: reported 2 warnings
+build09.sh: 第 16 行：  2857 段错误               （核心已转储） tsan/face_extract samples/a.jpg samples/b.jpg

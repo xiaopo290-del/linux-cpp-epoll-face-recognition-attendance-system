@@ -1,0 +1,80 @@
+-- Configuring done
+-- Generating done
+-- Build files have been written to: ~/face-attendance-lab/tsan
+Consolidate compiler generated dependencies of target face_client
+Consolidate compiler generated dependencies of target vision
+[ 18%] Built target face_client
+[ 36%] Built target vision
+Consolidate compiler generated dependencies of target face_extract
+Consolidate compiler generated dependencies of target face_server
+[ 54%] Built target face_extract
+[ 63%] Building CXX object CMakeFiles/face_server.dir/src/server.cpp.o
+Consolidate compiler generated dependencies of target lfw_eval
+[ 81%] Built target lfw_eval
+[ 90%] Linking CXX executable face_server
+[100%] Built target face_server
+VERSION()
+8.0.28-0ubuntu4
+MySQL ready
+VERSION()
+8.0.28-0ubuntu4
+MySQL ready
+ready 127.0.0.1:19093 cached=0 rule=euclidean
+strict client ports and file size OK
+200 split pings, 32 threads, stalled peer and half-close OK
+TLV >1000, early passwords, bad token, >4 MiB, large PNG, >16KiB half-close + empty gallery OK
+idle timeout 20.06s OK
+500 invalid uploads: decoded/rejected busy 408 92 fd counts 7 7
+mysql error 1644
+post-rename transaction rollback and file cleanup OK
+concurrent same-name registration + preflight rejection OK
+42 concurrent authenticated uploads, queue full replies 8 OK
+registration, duplicate, login, roles, mismatched photo OK
+edit invalid/missing/unchanged/unauthorized OK
+12 concurrent real image jobs + 100 pings, 6 rows each, 12 unique IDs, query/edit OK
+ThreadSanitizer: Matched 2 suppressions (pid=5002):
+2 deadlock:CPLAcquireMutex
+graceful stop OK
+ready 127.0.0.1:19093 cached=2 rule=euclidean
+restart and 1:N hit a4ad05e8b
+==================
+WARNING: ThreadSanitizer: data race (pid=5122)
+  Write of size 8 at 0x7b20001b0400 by main thread:
+    #0 operator delete[](void*) ../../../../src/libsanitizer/tsan/tsan_new_delete.cpp:132 (libtsan.so.0+0x8e518)
+    #1 <null> <null> (libtbb.so.2+0x22e78)
+
+  Previous read of size 8 at 0x7b20001b0400 by thread T5:
+    #0 memcmp ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:891 (libtsan.so.0+0x6853b)
+    #1 memcmp ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:887 (libtsan.so.0+0x6853b)
+    #2 <null> <null> (libtbb.so.2+0x210fa)
+
+  Thread T5 (tid=5129, finished) created by thread T1 at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:969 (libtsan.so.0+0x605b8)
+    #1 <null> <null> (libtbb.so.2+0x202ec)
+    #2 recognize ~/face-attendance-lab/src/server.cpp:83 (face_server+0x4714ea)
+    #3 operator() ~/face-attendance-lab/src/server.cpp:117 (face_server+0x472d29)
+    #4 __invoke_impl<void, dispatch(int, Request&, Pool&)::<lambda()>&> ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:61 (face_server+0x472d29)
+    #5 __invoke_r<void, dispatch(int, Request&, Pool&)::<lambda()>&> ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:111 (face_server+0x472d29)
+    #6 _M_invoke ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_function.h:290 (face_server+0x472d29)
+    #7 std::function<void ()>::operator()() const ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_function.h:590 (face_server+0x4743ef)
+    #8 Pool::Pool()::{lambda()#1}::operator()() const ~/face-attendance-lab/src/server.cpp:48 (face_server+0x4743ef)
+    #9 void std::__invoke_impl<void, Pool::Pool()::{lambda()#1}>(std::__invoke_other, Pool::Pool()::{lambda()#1}&&) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:61 (face_server+0x47441b)
+    #10 std::__invoke_result<Pool::Pool()::{lambda()#1}>::type std::__invoke<Pool::Pool()::{lambda()#1}>(Pool::Pool()::{lambda()#1}&&) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:96 (face_server+0x47441b)
+    #11 void std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:253 (face_server+0x47441b)
+    #12 std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> >::operator()() ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:260 (face_server+0x47441b)
+    #13 std::thread::_State_impl<std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> > >::_M_run() ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:211 (face_server+0x47441b)
+    #14 execute_native_thread_routine <null> (face_server+0x5a2e13)
+
+SUMMARY: ThreadSanitizer: data race ../../../../src/libsanitizer/tsan/tsan_new_delete.cpp:132 in operator delete[](void*)
+==================
+Traceback (most recent call last):
+  File "/tmp/face-test/scripts/verify.py", line 223, in <module>
+    finally: stop(p)
+  File "/tmp/face-test/scripts/verify.py", line 51, in stop
+    try: assert p.wait(timeout=25)==0
+AssertionError
+Traceback (most recent call last):
+  File "<stdin>", line 18, in <module>
+  File "/usr/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['bash', '-ec', 'source scripts/env.sh; timeout 420 python3 -u scripts/verify.py']' returned non-zero exit status 1.

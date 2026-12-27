@@ -1,0 +1,2 @@
+# Opt-in only. Ubuntu 22.04 GDAL 3.4 initialization also reports this in single-thread face_extract.
+deadlock:CPLAcquireMutex

@@ -23,6 +23,29 @@ def names(line):
     t=line.split()
     return t[0]+'_%04d.jpg'%int(t[1]),t[0 if len(t)==3 else 2]+'_%04d.jpg'%int(t[-1])
 
+def check_status(rows,labels,control=False):
+    counts={}
+    single=set()
+    unknown=[]
+    detailed='faces_a' in rows[0] or 'faces_b' in rows[0]
+    require(not control or detailed,'missing detection fields')
+    for r in rows:
+        i=int(r['pair_id'])
+        pair=names(labels[i])
+        if detailed:
+            require(all(str(r.get(k,'')).isdecimal() for k in ('faces_a','faces_b')),f'face counts at {i}')
+            a,b=int(r['faces_a']),int(r['faces_b'])
+            for key,n in zip(pair,(a,b)):
+                require(counts.setdefault(key,n)==n,f'conflicting detection at {i}')
+            status='ok' if a==b==1 else ('face_count' if control else ('zero_face' if min(a,b)==0 else 'multi_face'))
+            require(status==r['status'],f'inconsistent status at {i}')
+        elif r['status']=='ok':single.update(pair)
+        else:
+            require(r['status']=='face_count',f'legacy status at {i}')
+            unknown.append(pair)
+    # Legacy rows constrain both endpoints of every successful pair.
+    require(not any(a in single and b in single for a,b in unknown),'contradictory legacy status')
+
 def validate(path,labels,control):
     rows=read_csv(path)
     require(len(rows)==6000,'need 6000 pairs')
@@ -40,7 +63,8 @@ def validate(path,labels,control):
                 d,c=struct.unpack('ff',struct.pack('ff',d,c))
             require((int(d<=thresh),int(c>thresh))==(int(r['match_distance']),int(r['match_cosine'])),f'rule at {i}')
         else:
-            require(r['status']=='face_count' and all(r[k]=='' for k in fields),f'abstention at {i}')
+            require(r['status'] in ('face_count','zero_face','multi_face') and all(r[k]=='' for k in fields),f'abstention at {i}')
+    check_status(rows,labels,control)
     return rows
 
 def auc(rows,metric):
@@ -71,7 +95,10 @@ def measure(rows,metric):
         precision=tp/(tp+fp) if tp+fp else None,recall=tp/(tp+fn),
         specificity=tn/(fp+tn),F1=2*tp/(2*tp+fp+fn),roc_auc=auc(ok,metric))
 
-def run(folder):
+def run(folder,out=None):
+    out=out or folder/'audit-v09'
+    require(out.resolve()!=folder.resolve(),'use a separate output directory')
+    out.mkdir(parents=True,exist_ok=True)
     lines=(folder/'pairs.txt').read_text(encoding='utf8').splitlines()
     require(lines[0].split()==['10','300'] and len(lines)==6001,'labels')
     labels=lines[1:]
@@ -118,8 +145,8 @@ def run(folder):
             cpp68_outcome=('no_decision' if r['status']!='ok' else ('FN' if r['same']=='1' else 'FP')),
             cpp68_distance=r['euclidean128'],control5_distance=b[i]['euclidean128'],
             control5_prediction=b[i]['match_distance']))
-    write_csv(folder/'by_fold.csv',stats)
-    write_csv(folder/'review_cases.csv',mistakes)
-    (folder/'metrics.json').write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n',encoding='utf8')
+    write_csv(out/'by_fold.csv',stats)
+    write_csv(out/'review_cases.csv',mistakes)
+    (out/'metrics.json').write_text(json.dumps(summary,indent=2,allow_nan=False)+'\n',encoding='utf8')
     print(json.dumps(summary,indent=2))
-if __name__=='__main__':run(Path(sys.argv[1]))
+if __name__=='__main__':run(Path(sys.argv[1]), Path(sys.argv[2]) if len(sys.argv)>2 else None)

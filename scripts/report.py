@@ -1,5 +1,8 @@
 """逐行检查 LFW 结果，按配对算分。"""
-import csv,sys,collections
+import csv,sys,collections,struct
+from audit_lfw import check_status
+threshold=struct.unpack('f',struct.pack('f',0.6))[0]
+def as_float(value):return struct.unpack('f',struct.pack('f',float(value)))[0]
 from pathlib import Path
 rows=list(csv.DictReader(Path(sys.argv[1]).open()))
 pairs=Path(sys.argv[2]).read_text().splitlines()
@@ -11,12 +14,14 @@ for r in rows:
     i=int(r['pair_id'])
     assert int(r['fold'])==1+i//600
     assert (r['same']=='1')==(len(pairs[i+1].split())==3)==(i%600<300)
-    assert r['status'] in ('ok','face_count')
+    assert r['status'] in ('ok','face_count','zero_face','multi_face')
     if r['status']=='ok':
-        assert (float(r['euclidean128'])<=0.600000024)==(r['match_distance']=='1')
-        assert (float(r['cosine128'])>0.600000024)==(r['match_cosine']=='1')
+        assert (as_float(r['euclidean128'])<=threshold)==(r['match_distance']=='1')
+        assert (as_float(r['cosine128'])>threshold)==(r['match_cosine']=='1')
     else:
         assert all(r[x]=='' for x in ('euclidean128','cosine128','match_distance','match_cosine'))
+check_status(rows,pairs[1:])
+print('status',dict(collections.Counter(r['status'] for r in rows)))
 valid=[r for r in rows if r['status']=='ok']
 print('total',len(rows),'valid',len(valid),'failed',len(rows)-len(valid))
 for rule in ('match_distance','match_cosine'):

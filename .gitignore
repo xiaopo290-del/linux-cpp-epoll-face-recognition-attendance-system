@@ -27,3 +27,6 @@ __pycache__/
 /.vscode/
 /check5.csv
 /check_jitter.csv
+/asan/
+/tsan/
+/results/audit-v09/

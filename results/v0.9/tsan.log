@@ -1,0 +1,62 @@
+-- Configuring done
+-- Generating done
+-- Build files have been written to: ~/face-attendance-lab/tsan
+Consolidate compiler generated dependencies of target face_client
+Consolidate compiler generated dependencies of target vision
+[ 15%] Built target face_client
+[ 23%] Building CXX object CMakeFiles/vision.dir/src/vision.cpp.o
+Consolidate compiler generated dependencies of target test_io
+[ 38%] Built target test_io
+[ 46%] Linking CXX static library libvision.a
+[ 46%] Built target vision
+Consolidate compiler generated dependencies of target face_extract
+Consolidate compiler generated dependencies of target face_server
+[ 53%] Linking CXX executable face_extract
+[ 61%] Linking CXX executable face_server
+[ 69%] Built target face_extract
+Consolidate compiler generated dependencies of target lfw_eval
+[ 84%] Built target face_server
+[ 92%] Linking CXX executable lfw_eval
+[100%] Built target lfw_eval
+poll timeout + delayed drain: 262144 bytes OK
+VERSION()
+8.0.28-0ubuntu4
+MySQL ready
+VERSION()
+8.0.28-0ubuntu4
+MySQL ready
+ready 127.0.0.1:19093 cached=0 rule=euclidean
+strict server/client ports and file size OK
+200 split pings, 32 threads, stalled peer and half-close OK
+anonymous scan concurrency cap OK
+TLV >1000, early passwords, bad token, >4 MiB, large PNG, >16KiB half-close + empty gallery OK
+idle timeout 20.04s OK
+500 invalid uploads: decoded/rejected busy 410 90 fd counts 7 7
+mysql error 1644
+post-rename transaction rollback and file cleanup OK
+concurrent same-name registration + preflight rejection OK
+42 concurrent authenticated uploads, queue full replies 8 OK
+registration, duplicate, login, roles, mismatched photo OK
+edit invalid/missing/unchanged/unauthorized OK
+12 concurrent real image jobs + 100 pings, 6 rows each, 12 unique IDs, query/edit OK
+ThreadSanitizer: Matched 2 suppressions (pid=8711):
+2 deadlock:CPLAcquireMutex
+graceful stop OK
+ready 127.0.0.1:19093 cached=2 rule=euclidean
+restart and 1:N hit a2807b03f
+ThreadSanitizer: Matched 2 suppressions (pid=8834):
+2 deadlock:CPLAcquireMutex
+graceful stop OK
+ready 127.0.0.1:19093 cached=2 rule=cosine
+explicit --pdf-cosine OK
+ThreadSanitizer: Matched 2 suppressions (pid=8845):
+2 deadlock:CPLAcquireMutex
+graceful stop OK
+skip missing or corrupt feature id=3
+skip missing or corrupt feature id=5
+ready 127.0.0.1:19093 cached=0 rule=euclidean
+corrupt feature isolation OK
+ThreadSanitizer: Matched 2 suppressions (pid=8852):
+2 deadlock:CPLAcquireMutex
+graceful stop OK
+PASS

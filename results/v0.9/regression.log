@@ -1,0 +1,100 @@
+-- Configuring done
+-- Generating done
+-- Build files have been written to: ~/face-attendance-lab/build
+Consolidate compiler generated dependencies of target face_client
+Consolidate compiler generated dependencies of target vision
+[ 15%] Built target face_client
+[ 23%] Building CXX object CMakeFiles/vision.dir/src/vision.cpp.o
+Consolidate compiler generated dependencies of target test_io
+[ 38%] Built target test_io
+[ 46%] Linking CXX static library libvision.a
+[ 46%] Built target vision
+Consolidate compiler generated dependencies of target face_extract
+Consolidate compiler generated dependencies of target face_server
+[ 53%] Linking CXX executable face_extract
+[ 61%] Linking CXX executable face_server
+[ 69%] Built target face_extract
+[ 84%] Built target face_server
+Consolidate compiler generated dependencies of target lfw_eval
+[ 92%] Linking CXX executable lfw_eval
+[100%] Built target lfw_eval
+poll timeout + delayed drain: 262144 bytes OK
+VERSION()
+8.0.28-0ubuntu4
+MySQL ready
+VERSION()
+8.0.28-0ubuntu4
+MySQL ready
+ready 127.0.0.1:19093 cached=0 rule=euclidean
+strict server/client ports and file size OK
+200 split pings, 32 threads, stalled peer and half-close OK
+anonymous scan concurrency cap OK
+TLV >1000, early passwords, bad token, >4 MiB, large PNG, >16KiB half-close + empty gallery OK
+idle timeout 20.04s OK
+500 invalid uploads: decoded/rejected busy 442 58 fd counts 7 7
+mysql error 1644
+post-rename transaction rollback and file cleanup OK
+concurrent same-name registration + preflight rejection OK
+42 concurrent authenticated uploads, queue full replies 8 OK
+registration, duplicate, login, roles, mismatched photo OK
+edit invalid/missing/unchanged/unauthorized OK
+12 concurrent real image jobs + 100 pings, 6 rows each, 12 unique IDs, query/edit OK
+graceful stop OK
+ready 127.0.0.1:19093 cached=2 rule=euclidean
+restart and 1:N hit ab5c8e390
+graceful stop OK
+ready 127.0.0.1:19093 cached=2 rule=cosine
+explicit --pdf-cosine OK
+graceful stop OK
+skip missing or corrupt feature id=3
+skip missing or corrupt feature id=5
+ready 127.0.0.1:19093 cached=0 rule=euclidean
+corrupt feature isolation OK
+graceful stop OK
+PASS
+test_bad_inputs (__main__.Check) ... ok
+test_counts (__main__.Check) ... ok
+test_status (__main__.Check) ... ok
+test_ties (__main__.Check) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.215s
+
+OK
+status {'ok': 5391, 'face_count': 609}
+total 6000 valid 5391 failed 609
+match_distance
+TP TN FP FN 2631 2704 16 40
+correct / scored 5335 5391 correct / attempted 5335 6000
+	libblas.so.3 => ~/face-attendance-lab/.deps/usr/lib/x86_64-linux-gnu/blas/libblas.so.3 (0x0000715b9235a000)
+src/client.cpp: 成功
+src/db.cpp: 成功
+src/face_extract.cpp: 成功
+src/lfw_eval.cpp: 成功
+src/official5.cpp: 成功
+src/server.cpp: 成功
+src/test_io.cpp: 成功
+src/vision.cpp: 成功
+include/db.hpp: 成功
+include/protocol.hpp: 成功
+include/resnet.inc: 成功
+include/vision.hpp: 成功
+scripts/audit_lfw.py: 成功
+scripts/jitter_control.py: 成功
+scripts/lfw_control.py: 成功
+scripts/render_iteration_tree.py: 成功
+scripts/report.py: 成功
+scripts/test_audit.py: 成功
+scripts/verify.py: 成功
+scripts/env.sh: 成功
+scripts/lfw.sh: 成功
+scripts/mysql.sh: 成功
+scripts/run.sh: 成功
+scripts/verify-vm.sh: 成功
+scripts/gdal.tsan: 成功
+CMakeLists.txt: 成功
+sql/schema.sql: 成功
+results/pairs.txt: 成功
+models/resnet.dat: 成功
+models/shape5.dat: 成功
+models/shape.dat: 成功

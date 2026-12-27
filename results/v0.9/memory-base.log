@@ -1,0 +1,23 @@
+-- The CXX compiler identification is GNU 11.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: ~/face-attendance-lab/.deps/usr/bin/g++-11 - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for C++ include pthread.h
+-- Looking for C++ include pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done
+-- Generating done
+-- Build files have been written to: ~/face-attendance-lab/base
+[ 50%] Building CXX object CMakeFiles/vision.dir/src/vision.cpp.o
+[100%] Linking CXX static library libvision.a
+[100%] Built target vision
+peak_rss_kib 1136032 rc 0
+ls: 无法访问 '.deps/usr/lib/gcc/x86_64-linux-gnu/*/*san*': 没有那个文件或目录
+	libblas.so.3 => ~/face-attendance-lab/.deps/usr/lib/x86_64-linux-gnu/blas/libblas.so.3 (0x0000709131011000)
+	libmysqlclient.so.21 => ~/face-attendance-lab/.deps/usr/lib/x86_64-linux-gnu/libmysqlclient.so.21 (0x000070912a200000)
+	libcrypto.so.3 => /lib/x86_64-linux-gnu/libcrypto.so.3 (0x0000709129c00000)
+	libk5crypto.so.3 => /lib/x86_64-linux-gnu/libk5crypto.so.3 (0x0000709128019000)

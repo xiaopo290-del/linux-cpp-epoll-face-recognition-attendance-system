@@ -1,0 +1,63 @@
+-- Configuring done
+-- Generating done
+-- Build files have been written to: ~/face-attendance-lab/asan
+[ 15%] Building CXX object CMakeFiles/vision.dir/src/vision.cpp.o
+[ 15%] Building CXX object CMakeFiles/face_client.dir/src/client.cpp.o
+[ 23%] Linking CXX executable face_client
+[ 23%] Built target face_client
+[ 30%] Building CXX object CMakeFiles/test_io.dir/src/test_io.cpp.o
+[ 38%] Linking CXX executable test_io
+[ 38%] Built target test_io
+[ 46%] Linking CXX static library libvision.a
+[ 46%] Built target vision
+[ 61%] Building CXX object CMakeFiles/face_server.dir/src/server.cpp.o
+[ 61%] Building CXX object CMakeFiles/face_extract.dir/src/face_extract.cpp.o
+[ 69%] Linking CXX executable face_extract
+[ 69%] Built target face_extract
+[ 76%] Building CXX object CMakeFiles/lfw_eval.dir/src/lfw_eval.cpp.o
+[ 84%] Linking CXX executable lfw_eval
+[ 92%] Building CXX object CMakeFiles/face_server.dir/src/db.cpp.o
+[ 92%] Built target lfw_eval
+[100%] Linking CXX executable face_server
+[100%] Built target face_server
+poll timeout + delayed drain: 262144 bytes OK
+VERSION()
+8.0.28-0ubuntu4
+MySQL ready
+VERSION()
+8.0.28-0ubuntu4
+MySQL ready
+ready 127.0.0.1:19093 cached=0 rule=euclidean
+strict server/client ports and file size OK
+200 split pings, 32 threads, stalled peer and half-close OK
+anonymous scan concurrency cap OK
+TLV >1000, early passwords, bad token, >4 MiB, large PNG, >16KiB half-close + empty gallery OK
+idle timeout 20.04s OK
+500 invalid uploads: decoded/rejected busy 436 64 fd counts 7 7
+mysql error 1644
+post-rename transaction rollback and file cleanup OK
+concurrent same-name registration + preflight rejection OK
+42 concurrent authenticated uploads, queue full replies 8 OK
+registration, duplicate, login, roles, mismatched photo OK
+edit invalid/missing/unchanged/unauthorized OK
+12 concurrent real image jobs + 100 pings, 6 rows each, 12 unique IDs, query/edit OK
+
+=================================================================
+==7764==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 792 byte(s) in 3 object(s) allocated from:
+    #0 0x738faecb6357 in operator new[](unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:102
+    #1 0x738fab23bc36  (~/face-attendance-lab/.deps/usr/lib/x86_64-linux-gnu/libtbb.so.2+0x27c36)
+
+SUMMARY: AddressSanitizer: 792 byte(s) leaked in 3 allocation(s).
+Traceback (most recent call last):
+  File "/tmp/face-test/scripts/verify.py", line 232, in <module>
+    stop(p)
+  File "/tmp/face-test/scripts/verify.py", line 57, in stop
+    try: assert p.wait(timeout=90)==0
+AssertionError
+Traceback (most recent call last):
+  File "<stdin>", line 19, in <module>
+  File "/usr/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['bash', '-ec', 'source scripts/env.sh; timeout 420 python3 -u scripts/verify.py']' returned non-zero exit status 1.

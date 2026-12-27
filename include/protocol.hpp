@@ -2,12 +2,29 @@
 #include <arpa/inet.h>
 #include <sys/socket.h>
 #include <unistd.h>
+#include <poll.h>
+#include <chrono>
+#include <charconv>
 #include <cerrno>
 #include <cstring>
 #include <cstdint>
 #include <stdexcept>
 #include <string>
 namespace wire {
+struct Fd {
+    int value;
+    explicit Fd(int fd):value(fd){}
+    Fd(const Fd&)=delete;
+    Fd& operator=(const Fd&)=delete;
+    ~Fd(){ if(value>=0) close(value); }
+};
+inline int port_number(const std::string& s) {
+    int p=0;
+    auto result=std::from_chars(s.data(),s.data()+s.size(),p);
+    if(result.ec!=std::errc{} || result.ptr!=s.data()+s.size() || p<1 || p>65535)
+        throw std::runtime_error("端口错误");
+    return p;
+}
 enum Type {
     SUCCESS, FAIL, REGISTER_USERNAME, REGISTER_PASSWORD, LOGIN_USERNAME, LOGIN_PASSWORD,
     IMAGE_REGISTER_TOKEN, IMAGE_REGISTER, IMAGE_UPLOAD_TOKEN, IMAGE_UPLOAD, NORMAL_QUERY,
@@ -33,9 +50,21 @@ inline bool parse(std::string& in,Train& t) {
     in.erase(0,8+t.length);
     return true;
 }
-inline void send_all(int fd,const std::string& s) {
+inline void send_all(int fd,const std::string& s,int wait_ms=5000) {
+    using namespace std::chrono;
+    auto end=steady_clock::now()+milliseconds(wait_ms);
     for(size_t n=0;n<s.size();) {
-        auto r=send(fd,s.data()+n,s.size()-n,MSG_NOSIGNAL);
+        auto remaining=duration_cast<milliseconds>(end-steady_clock::now()).count();
+        if(remaining<=0) throw std::runtime_error("发送超时");
+        auto r=send(fd,s.data()+n,s.size()-n,MSG_NOSIGNAL|MSG_DONTWAIT);
+        if(r<0 && (errno==EAGAIN || errno==EWOULDBLOCK)){
+            pollfd p{fd,POLLOUT,0};
+            int ready=poll(&p,1,static_cast<int>(remaining));
+            if(ready<0 && errno==EINTR) continue;
+            if(!ready) throw std::runtime_error("发送超时");
+            if(ready<0 || !(p.revents&POLLOUT)) throw std::runtime_error("发送失败");
+            continue;
+        }
         if(r<0 && errno==EINTR) continue;
         if(r<=0) throw std::runtime_error("发送失败");
         n+=r;

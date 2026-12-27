@@ -1,0 +1,68 @@
+-- The CXX compiler identification is GNU 11.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: ~/face-attendance-lab/.deps/usr/bin/g++-11 - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for C++ include pthread.h
+-- Looking for C++ include pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done
+-- Generating done
+-- Build files have been written to: ~/face-attendance-lab/build
+[ 25%] Building CXX object CMakeFiles/vision.dir/src/vision.cpp.o
+[ 50%] Linking CXX static library libvision.a
+[ 50%] Built target vision
+[ 75%] Building CXX object CMakeFiles/face_extract.dir/src/face_extract.cpp.o
+[100%] Linking CXX executable face_extract
+[100%] Built target face_extract
+peak_rss_kib 1118488 rc 0
+cosine136=0.989278 cosine128=0.835334 euclidean128=0.832413
+dlib_threshold_reject
+-- The CXX compiler identification is GNU 11.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: ~/face-attendance-lab/.deps/usr/bin/g++-11 - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for C++ include pthread.h
+-- Looking for C++ include pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done
+-- Generating done
+-- Build files have been written to: ~/face-attendance-lab/asan
+[ 25%] Building CXX object CMakeFiles/vision.dir/src/vision.cpp.o
+[ 50%] Linking CXX static library libvision.a
+[ 50%] Built target vision
+[ 75%] Building CXX object CMakeFiles/face_extract.dir/src/face_extract.cpp.o
+[100%] Linking CXX executable face_extract
+[100%] Built target face_extract
+peak_rss_kib 1260284 rc 0
+cosine136=0.989278 cosine128=0.835334 euclidean128=0.832413
+dlib_threshold_reject
+-- The CXX compiler identification is GNU 11.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: ~/face-attendance-lab/.deps/usr/bin/g++-11 - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for C++ include pthread.h
+-- Looking for C++ include pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done
+-- Generating done
+-- Build files have been written to: ~/face-attendance-lab/tsan
+[ 25%] Building CXX object CMakeFiles/vision.dir/src/vision.cpp.o
+[ 50%] Linking CXX static library libvision.a
+[ 50%] Built target vision
+[ 75%] Building CXX object CMakeFiles/face_extract.dir/src/face_extract.cpp.o
+[100%] Linking CXX executable face_extract
+[100%] Built target face_extract
+peak_rss_kib 1126752 rc 0
+FATAL: ThreadSanitizer: unexpected memory mapping 0x79304fcae000-0x793050100000

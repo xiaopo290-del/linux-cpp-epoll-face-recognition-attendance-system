@@ -56,11 +56,16 @@ flowchart TB
     style S7 fill:#0B1425,stroke:#284966,stroke-width:1px
     subgraph S8[" "]
         direction LR
-        G8["GAIN<br/>16 false accepts found"]:::gain -.- V8(["v0.8<br/>6,000 LFW pairs"]):::latest -.- R8["LIMIT<br/>609 unscored pairs"]:::risk
+        G8["GAIN<br/>16 false accepts found"]:::gain -.- V8(["v0.8<br/>6,000 LFW pairs"]):::stage -.- R8["LIMIT<br/>609 unscored pairs"]:::risk
     end
     style S8 fill:#0B1425,stroke:#284966,stroke-width:1px
-    S1 --> S2 --> S3 --> S4 --> S5 --> S6 --> S7 --> S8
-    linkStyle 16,17,18,19,20,21,22 stroke:#299DC9,stroke-width:3px
+    subgraph S9[" "]
+        direction LR
+        G9["GAIN<br/>Bounded I/O and jobs"]:::gain -.- V9(["v0.9<br/>Service reliability"]):::latest -.- R9["LIMIT<br/>One scan at a time"]:::risk
+    end
+    style S9 fill:#0B1425,stroke:#284966,stroke-width:1px
+    S1 --> S2 --> S3 --> S4 --> S5 --> S6 --> S7 --> S8 --> S9
+    linkStyle 18,19,20,21,22,23,24,25 stroke:#299DC9,stroke-width:3px
     linkStyle default stroke:#5487A8,stroke-width:2px
 ```
 
@@ -112,6 +117,12 @@ flowchart TB
 - **Benefit** — All 300 original rows matched the full rerun exactly. The additional 5,700 pairs exposed 16 false accepts and 39 more false rejections. The [review list](results/review_cases.csv) identifies each error and unscored pair.
 - **Limit** — LFW measures pair verification. A deployment would need separate tests for gallery search, camera capture, spoof resistance and real attendance conditions.
 
+### v0.9 · Backpressure, bounded work and recoverable enrollment
+
+- **Change** — Buffer partial writes with EPOLLOUT, move authentication and SQL to a separate pool, validate image headers before decoding, and publish feature files with fsync and atomic rename.
+- **Benefit** — A slow connection no longer holds up other clients while waiting to write. Copy-on-write snapshots give 1:1 checks a direct ID lookup. The evaluator records per-image face counts and shares its cache across four processes.
+- **Limit** — The server accepts one outstanding anonymous scan to protect the image queue. Shared inference still runs under a mutex. A lost commit acknowledgment requires reconciliation between MySQL and the feature directory.
+
 <!-- ITERATION_TREE_END -->
 
 <details>
@@ -130,16 +141,20 @@ Commit the JSON and README together. The generator runs locally with the Python 
 
 ## How it works
 
-1. **Receive.** The local client requests an upload token and returns it on the same connection. It sends up to 1,000 bytes per frame, with a 4 MiB limit per image. The event loop keeps incomplete requests for up to 20 seconds.
-2. **Align.** OpenCV decodes the image and limits its longest side to 900 pixels. dlib detects faces on an equalized grayscale image. With exactly one detection, the predictor locates 68 landmarks on the color image and aligns a 150 × 150 face crop.
+1. **Receive.** The local client requests an upload token and returns it on the same connection. It sends up to 1,000 bytes per frame, with a 4 MiB limit per image. The event loop closes stalled requests after 20 seconds without progress and limits total pending time to 120 seconds. It watches up to 256 pending connections. Partial replies resume on EPOLLOUT. Workers have a five-second write deadline.
+2. **Align.** Only JPEG and PNG inputs up to 8,192 pixels per side and 16 million pixels total pass the header check. OpenCV decodes the image and limits its longest side to 900 pixels. dlib detects faces on an equalized grayscale image. With exactly one detection, the predictor locates 68 landmarks on the color image and aligns a 150 × 150 face crop.
 3. **Match.** The model extracts a 128-dimensional descriptor. A 1:1 check compares it with the signed-in user's descriptor. A 1:N search checks every enrolled descriptor and takes the closest match. Both use a maximum Euclidean distance of 0.6 by default.
-4. **Record.** A successful match creates one attendance row. MySQL stores the user, timestamps and feature paths. The server reloads the local feature files at startup.
+4. **Record.** A successful match creates one attendance row. MySQL stores the user, timestamps and feature paths. The server reloads the local feature files at startup and skips missing or malformed entries with a warning. A failed enrollment rolls back its temporary file or published feature. After an uncertain commit, verify the database row before removing the file.
 
-**Concurrency checks.** In the [latest regression](results/retest.log), 32 client threads completed 200 split requests while another client paused after three bytes. Half the requests closed their sending side after transmission. The server had six open file descriptors before and after 500 invalid uploads. Both shutdowns completed. No deadlock was observed during these tests. Long-duration saturation and ThreadSanitizer runs remain open work.
+**Concurrency.** Each of the two pools has two workers and a 32-job queue. The control pool checks credentials and performs database queries. The image pool handles completed uploads. Only one anonymous 1:N scan may be queued or running at a time, leaving capacity for authenticated check-ins and enrollment. A busy scan must be retried. OpenCV runs image operations serially within each application worker.
+
+**Verification.** See the [v0.9 regression](results/v0.9/regression.log), [ASan run](results/v0.9/asan.log) and [TSan run](results/v0.9/tsan.log). The test suite includes a 42-upload burst, stalled clients, a database rollback after file publication and a same-name registration race.
 
 ## Benchmark
 
-The [C++ run](results/lfw6000.csv) on Labeled Faces in the Wild (LFW) covers 10 folds, 3,000 same-person pairs and 3,000 different-person pairs. These pairs use 7,701 distinct photos of 4,281 people. The threshold stayed fixed throughout the test.
+**v0.9 rerun.** The [new 300-pair sample](results/v0.9/lfw300.csv) uses exactly the v0.8 sample indices. All 300 decisions and all 270 measured distances matched the earlier sample. Of the 30 unscored pairs, 10 had a missing detection and 20 had multiple detections without a missing detection. Each row includes the number of detected faces on both sides. If either side has no detection, the pair is classified as `zero_face`. Otherwise an ambiguous pair is classified as `multi_face`. The v0.8 full run below retains its original combined status. The earlier OpenBLAS check validated a package. The executable [linked to the original BLAS library](results/v0.9/regression.log).
+
+The v0.8 [C++ run](results/lfw6000.csv) on Labeled Faces in the Wild (LFW) covers 10 folds, 3,000 same-person pairs and 3,000 different-person pairs. These pairs use 7,701 distinct photos of 4,281 people. The threshold stayed fixed throughout the test.
 
 ~~~text
 6,000 attempted pairs
@@ -163,12 +178,12 @@ The [C++ run](results/lfw6000.csv) on Labeled Faces in the Wild (LFW) covers 10 
 
 ## Run locally
 
-The verified setup used Ubuntu 22.04, four virtual CPUs, 8 GB of RAM and MySQL 8.0.28. Run commands as a regular user from the project root. The prepared VM uses `~/face-attendance-lab`. Its local dependencies and models are already installed.
+The verified setup used Ubuntu 22.04, four virtual CPUs, 8 GB of RAM and MySQL 8.0.28. Run commands as a regular user from the project root. Use an isolated working directory with the dependencies, models and sample inputs below.
 
 <details>
 <summary>Prepare a fresh Ubuntu workstation</summary>
 
-Use a C++17 compiler, CMake 3.16+, OpenCV 4, dlib, libcrypt, Python 3.9+ and MySQL 8 client, server and development files. The local bootstrap script needs both `mysql` and `mysqld` on the executable path.
+Use a C++17 compiler, CMake 3.16+, OpenCV 4, dlib, libcrypt, OpenSSL development headers and libcrypto, Python 3.9+ and MySQL 8 client, server and development files. The local bootstrap script needs both `mysql` and `mysqld` on the executable path.
 
 Download and decompress the [dlib model files](https://github.com/davisking/dlib-models) under `models/` and use the following names.
 
@@ -186,7 +201,27 @@ For the regression suite, place two distinct photos of one person at `samples/a.
 bash scripts/verify-vm.sh
 ~~~
 
-This script builds the CMake targets, starts an isolated MySQL instance, exercises the service and closes the test database. Look for `PASS` at the end. The demo database is separate.
+This script builds the CMake targets, starts an isolated MySQL instance, exercises the service and closes the test database. Look for `PASS` at the end. The demo database is separate. The regression intentionally triggers MySQL error 1644 to check rollback after publishing a feature file. Run the wrapper rather than calling the destructive fixture tests in isolation.
+
+<details>
+<summary>Sanitizer builds and interpretation</summary>
+
+Use separate build directories. The CMake options are `FACE_ASAN` and `FACE_TSAN`. The wrapper accepts the corresponding build names.
+
+~~~bash
+ASAN_OPTIONS=detect_leaks=1:halt_on_error=1 bash scripts/verify-vm.sh asan
+setarch "$(uname -m)" -R bash scripts/verify-vm.sh tsan
+~~~
+
+The test VM needed a per-process address layout workaround for [TSan startup](results/v0.9/memory-probe.log). The [unfiltered run](results/v0.9/tsan-gdal-raw.log) reported a GDAL lock-order inversion through `CPLAcquireMutex`. The [single-thread control](results/v0.9/tsan-single-raw.log) also reported it. A [later run](results/v0.9/tsan-tbb-raw.log) reported a race inside libtbb on exit. The [initial attempt to set the thread count to one](results/v0.9/asan-trace.log) left a 792-byte allocation in TBB on this VM. OpenCV now runs with internal parallelism disabled via `cv::setNumThreads(0)`. Leak detection stayed on. The final TSan regression used the following opt-in GDAL suppression. No TBB race was suppressed. The reported pass applies to this configuration only.
+
+~~~bash
+TSAN_OPTIONS="suppressions=$PWD/scripts/gdal.tsan:print_suppressions=1:second_deadlock_stack=1:halt_on_error=1" setarch "$(uname -m)" -R bash scripts/verify-vm.sh tsan
+~~~
+
+The archived [v0.8 file hashes](results/guest-v0.8.sha256) and [v0.9 file hashes](results/guest.sha256) identify the respective inputs. Logs in Git have local paths redacted.
+
+</details>
 
 ### Try a check-in
 
@@ -234,7 +269,7 @@ Use Ctrl+C in the server terminal, then run `bash scripts/mysql.sh stop` to shut
 
 ## Reproduce the results
 
-To check the saved scores with the Python standard library, run the following commands. The audit regenerates [aggregate metrics](results/metrics.json), the per-fold CSV and the review list.
+To check the saved scores with the Python standard library, run the following commands. The audit writes to `results/audit-v09/` by default. Compare it with the [archived metrics](results/metrics.json).
 
 ~~~bash
 python3 scripts/audit_lfw.py results
@@ -263,7 +298,7 @@ cmake --build build --target official5
 build/official5 samples/a.jpg samples/b.jpg models/shape5.dat
 ~~~
 
-For the independent benchmark, install the Python bindings for dlib and NumPy in a separate environment. The recorded comparison used dlib 19.24.6 and NumPy 1.26.4. The jitter script expects the upstream test images in `test_images/`.
+For the independent benchmark, install the Python bindings for dlib and NumPy in a separate environment. Optional `--cache` files contain biometric descriptors. Keep that directory private and outside the repository. The recorded comparison used dlib 19.24.6 and NumPy 1.26.4. The jitter script expects the upstream test images in `test_images/`.
 
 ~~~bash
 python3 scripts/lfw_control.py lfw results/pairs.txt models check5.csv --jobs 4
@@ -274,6 +309,6 @@ python3 scripts/jitter_control.py test_images models check_jitter.csv
 
 ## Next steps
 
-- Separate zero-face and multiple-face cases to explain the 609 unscored pairs.
-- Move slow database operations off the event loop and queue incomplete writes for `EPOLLOUT`.
+- Repeat the full 6,000-pair experiment with per-image counts to classify the 609 unscored pairs.
+- Measure the effect of write backpressure on latency under sustained load.
 - Measure 1:N performance as the gallery grows and validate the camera path with consenting participants.

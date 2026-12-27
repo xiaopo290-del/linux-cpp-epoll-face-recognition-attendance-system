@@ -1,0 +1,22 @@
+cosine136=0.989278 cosine128=0.835334 euclidean128=0.832413
+dlib_threshold_reject
+
+=================================================================
+==7984==ERROR: LeakSanitizer: detected memory leaks
+
+Direct leak of 792 byte(s) in 3 object(s) allocated from:
+    #0 0x70edec4b6357 in operator new[](unsigned long) ../../../../src/libsanitizer/asan/asan_new_delete.cpp:102
+    #1 0x70edeaa55c36  (~/face-attendance-lab/.deps/usr/lib/x86_64-linux-gnu/libtbb.so.2+0x27c36)
+    #2 0x70edeaa53f5e  (~/face-attendance-lab/.deps/usr/lib/x86_64-linux-gnu/libtbb.so.2+0x25f5e)
+    #3 0x70edeaa54019  (~/face-attendance-lab/.deps/usr/lib/x86_64-linux-gnu/libtbb.so.2+0x26019)
+    #4 0x70edeaa5299f  (~/face-attendance-lab/.deps/usr/lib/x86_64-linux-gnu/libtbb.so.2+0x2499f)
+    #5 0x70edeaa544be in tbb::interface7::internal::task_arena_base::internal_initialize() (~/face-attendance-lab/.deps/usr/lib/x86_64-linux-gnu/libtbb.so.2+0x264be)
+    #6 0x70edeb1b8bfa in cv::setNumThreads(int) (~/face-attendance-lab/.deps/usr/lib/x86_64-linux-gnu/libopencv_core.so.4.5d+0x1b8bfa)
+    #7 0x46b5d9 in load_models() ~/face-attendance-lab/src/vision.cpp:63
+    #8 0x468b9c in main ~/face-attendance-lab/src/face_extract.cpp:11
+    #9 0x70edeac29d8f in __libc_start_call_main ../sysdeps/nptl/libc_start_call_main.h:58
+    #10 0x70edeac29e3f in __libc_start_main_impl ../csu/libc-start.c:392
+    #11 0x4676a4 in _start (~/face-attendance-lab/asan/face_extract+0x4676a4)
+
+SUMMARY: AddressSanitizer: 792 byte(s) leaked in 3 allocation(s).
+single_rc=1

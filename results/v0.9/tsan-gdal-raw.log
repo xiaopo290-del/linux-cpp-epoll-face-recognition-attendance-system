@@ -1,0 +1,207 @@
+-- Configuring done
+-- Generating done
+-- Build files have been written to: ~/face-attendance-lab/tsan
+Consolidate compiler generated dependencies of target vision
+[  9%] Building CXX object CMakeFiles/face_client.dir/src/client.cpp.o
+[ 27%] Built target vision
+Consolidate compiler generated dependencies of target face_server
+[ 36%] Building CXX object CMakeFiles/face_server.dir/src/server.cpp.o
+[ 45%] Linking CXX executable face_client
+[ 45%] Built target face_client
+Consolidate compiler generated dependencies of target face_extract
+[ 63%] Built target face_extract
+[ 72%] Building CXX object CMakeFiles/lfw_eval.dir/src/lfw_eval.cpp.o
+[ 81%] Linking CXX executable face_server
+[ 90%] Linking CXX executable lfw_eval
+[100%] Built target face_server
+[100%] Built target lfw_eval
+VERSION()
+8.0.28-0ubuntu4
+MySQL ready
+VERSION()
+8.0.28-0ubuntu4
+MySQL ready
+ready 127.0.0.1:19093 cached=0 rule=euclidean
+200 split pings, 32 threads, stalled peer and half-close OK
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=4176)
+  Cycle in lock order graph: M1396 (0x7ffff1604340) => M1397 (0x7b100000e040) => M1396
+
+  Mutex M1397 acquired here while holding mutex M1396 in thread T2:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:4240 (libtsan.so.0+0x53908)
+    #1 CPLAcquireMutex <null> (libgdal.so.30+0xf5b8ba)
+    #2 recognize ~/face-attendance-lab/src/server.cpp:82 (face_server+0x470f2d)
+    #3 operator() ~/face-attendance-lab/src/server.cpp:116 (face_server+0x47276c)
+    #4 __invoke_impl<void, dispatch(int, Request&, Pool&)::<lambda()>&> ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:61 (face_server+0x47276c)
+    #5 __invoke_r<void, dispatch(int, Request&, Pool&)::<lambda()>&> ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:111 (face_server+0x47276c)
+    #6 _M_invoke ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_function.h:290 (face_server+0x47276c)
+    #7 std::function<void ()>::operator()() const ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_function.h:590 (face_server+0x473e33)
+    #8 Pool::Pool()::{lambda()#1}::operator()() const ~/face-attendance-lab/src/server.cpp:47 (face_server+0x473e33)
+    #9 void std::__invoke_impl<void, Pool::Pool()::{lambda()#1}>(std::__invoke_other, Pool::Pool()::{lambda()#1}&&) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:61 (face_server+0x473e5f)
+    #10 std::__invoke_result<Pool::Pool()::{lambda()#1}>::type std::__invoke<Pool::Pool()::{lambda()#1}>(Pool::Pool()::{lambda()#1}&&) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:96 (face_server+0x473e5f)
+    #11 void std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:253 (face_server+0x473e5f)
+    #12 std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> >::operator()() ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:260 (face_server+0x473e5f)
+    #13 std::thread::_State_impl<std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> > >::_M_run() ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:211 (face_server+0x473e5f)
+    #14 execute_native_thread_routine <null> (face_server+0x5a27f3)
+
+  Mutex M1396 previously acquired by the same thread here:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:4240 (libtsan.so.0+0x53908)
+    #1 CPLCreateOrAcquireMutexEx <null> (libgdal.so.30+0xf5bb46)
+    #2 recognize ~/face-attendance-lab/src/server.cpp:82 (face_server+0x470f2d)
+    #3 operator() ~/face-attendance-lab/src/server.cpp:116 (face_server+0x47276c)
+    #4 __invoke_impl<void, dispatch(int, Request&, Pool&)::<lambda()>&> ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:61 (face_server+0x47276c)
+    #5 __invoke_r<void, dispatch(int, Request&, Pool&)::<lambda()>&> ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:111 (face_server+0x47276c)
+    #6 _M_invoke ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_function.h:290 (face_server+0x47276c)
+    #7 std::function<void ()>::operator()() const ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_function.h:590 (face_server+0x473e33)
+    #8 Pool::Pool()::{lambda()#1}::operator()() const ~/face-attendance-lab/src/server.cpp:47 (face_server+0x473e33)
+    #9 void std::__invoke_impl<void, Pool::Pool()::{lambda()#1}>(std::__invoke_other, Pool::Pool()::{lambda()#1}&&) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:61 (face_server+0x473e5f)
+    #10 std::__invoke_result<Pool::Pool()::{lambda()#1}>::type std::__invoke<Pool::Pool()::{lambda()#1}>(Pool::Pool()::{lambda()#1}&&) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:96 (face_server+0x473e5f)
+    #11 void std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:253 (face_server+0x473e5f)
+    #12 std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> >::operator()() ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:260 (face_server+0x473e5f)
+    #13 std::thread::_State_impl<std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> > >::_M_run() ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:211 (face_server+0x473e5f)
+    #14 execute_native_thread_routine <null> (face_server+0x5a27f3)
+
+  Mutex M1396 acquired here while holding mutex M1397 in thread T2:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:4240 (libtsan.so.0+0x53908)
+    #1 CPLCreateOrAcquireMutexEx <null> (libgdal.so.30+0xf5bb46)
+    #2 recognize ~/face-attendance-lab/src/server.cpp:82 (face_server+0x470f2d)
+    #3 operator() ~/face-attendance-lab/src/server.cpp:116 (face_server+0x47276c)
+    #4 __invoke_impl<void, dispatch(int, Request&, Pool&)::<lambda()>&> ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:61 (face_server+0x47276c)
+    #5 __invoke_r<void, dispatch(int, Request&, Pool&)::<lambda()>&> ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:111 (face_server+0x47276c)
+    #6 _M_invoke ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_function.h:290 (face_server+0x47276c)
+    #7 std::function<void ()>::operator()() const ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_function.h:590 (face_server+0x473e33)
+    #8 Pool::Pool()::{lambda()#1}::operator()() const ~/face-attendance-lab/src/server.cpp:47 (face_server+0x473e33)
+    #9 void std::__invoke_impl<void, Pool::Pool()::{lambda()#1}>(std::__invoke_other, Pool::Pool()::{lambda()#1}&&) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:61 (face_server+0x473e5f)
+    #10 std::__invoke_result<Pool::Pool()::{lambda()#1}>::type std::__invoke<Pool::Pool()::{lambda()#1}>(Pool::Pool()::{lambda()#1}&&) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:96 (face_server+0x473e5f)
+    #11 void std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:253 (face_server+0x473e5f)
+    #12 std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> >::operator()() ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:260 (face_server+0x473e5f)
+    #13 std::thread::_State_impl<std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> > >::_M_run() ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:211 (face_server+0x473e5f)
+    #14 execute_native_thread_routine <null> (face_server+0x5a27f3)
+
+  Mutex M1397 previously acquired by the same thread here:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:4240 (libtsan.so.0+0x53908)
+    #1 CPLAcquireMutex <null> (libgdal.so.30+0xf5b8ba)
+    #2 recognize ~/face-attendance-lab/src/server.cpp:82 (face_server+0x470f2d)
+    #3 operator() ~/face-attendance-lab/src/server.cpp:116 (face_server+0x47276c)
+    #4 __invoke_impl<void, dispatch(int, Request&, Pool&)::<lambda()>&> ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:61 (face_server+0x47276c)
+    #5 __invoke_r<void, dispatch(int, Request&, Pool&)::<lambda()>&> ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:111 (face_server+0x47276c)
+    #6 _M_invoke ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_function.h:290 (face_server+0x47276c)
+    #7 std::function<void ()>::operator()() const ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_function.h:590 (face_server+0x473e33)
+    #8 Pool::Pool()::{lambda()#1}::operator()() const ~/face-attendance-lab/src/server.cpp:47 (face_server+0x473e33)
+    #9 void std::__invoke_impl<void, Pool::Pool()::{lambda()#1}>(std::__invoke_other, Pool::Pool()::{lambda()#1}&&) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:61 (face_server+0x473e5f)
+    #10 std::__invoke_result<Pool::Pool()::{lambda()#1}>::type std::__invoke<Pool::Pool()::{lambda()#1}>(Pool::Pool()::{lambda()#1}&&) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:96 (face_server+0x473e5f)
+    #11 void std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:253 (face_server+0x473e5f)
+    #12 std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> >::operator()() ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:260 (face_server+0x473e5f)
+    #13 std::thread::_State_impl<std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> > >::_M_run() ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:211 (face_server+0x473e5f)
+    #14 execute_native_thread_routine <null> (face_server+0x5a27f3)
+
+  Thread T2 (tid=4179, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:969 (libtsan.so.0+0x605b8)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (face_server+0x5a28c8)
+    #2 std::thread& std::vector<std::thread, std::allocator<std::thread> >::emplace_back<Pool::Pool()::{lambda()#1}>(Pool::Pool()::{lambda()#1}&&) <null> (face_server+0x477c23)
+    #3 Pool::Pool() <null> (face_server+0x477e54)
+    #4 main ~/face-attendance-lab/src/server.cpp:258 (face_server+0x46f159)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) (~/face-attendance-lab/.deps/usr/lib/libgdal.so.30+0xf5b8ba) in CPLAcquireMutex
+==================
+==================
+WARNING: ThreadSanitizer: lock-order-inversion (potential deadlock) (pid=4176)
+  Cycle in lock order graph: M1396 (0x7ffff1604340) => M1397 (0x7b100000e040) => M1396
+
+  Mutex M1397 acquired here while holding mutex M1396 in thread T2:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:4240 (libtsan.so.0+0x53908)
+    #1 CPLAcquireMutex <null> (libgdal.so.30+0xf5b8ba)
+    #2 recognize ~/face-attendance-lab/src/server.cpp:82 (face_server+0x470f2d)
+    #3 operator() ~/face-attendance-lab/src/server.cpp:116 (face_server+0x47276c)
+    #4 __invoke_impl<void, dispatch(int, Request&, Pool&)::<lambda()>&> ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:61 (face_server+0x47276c)
+    #5 __invoke_r<void, dispatch(int, Request&, Pool&)::<lambda()>&> ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:111 (face_server+0x47276c)
+    #6 _M_invoke ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_function.h:290 (face_server+0x47276c)
+    #7 std::function<void ()>::operator()() const ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_function.h:590 (face_server+0x473e33)
+    #8 Pool::Pool()::{lambda()#1}::operator()() const ~/face-attendance-lab/src/server.cpp:47 (face_server+0x473e33)
+    #9 void std::__invoke_impl<void, Pool::Pool()::{lambda()#1}>(std::__invoke_other, Pool::Pool()::{lambda()#1}&&) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:61 (face_server+0x473e5f)
+    #10 std::__invoke_result<Pool::Pool()::{lambda()#1}>::type std::__invoke<Pool::Pool()::{lambda()#1}>(Pool::Pool()::{lambda()#1}&&) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:96 (face_server+0x473e5f)
+    #11 void std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:253 (face_server+0x473e5f)
+    #12 std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> >::operator()() ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:260 (face_server+0x473e5f)
+    #13 std::thread::_State_impl<std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> > >::_M_run() ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:211 (face_server+0x473e5f)
+    #14 execute_native_thread_routine <null> (face_server+0x5a27f3)
+
+  Mutex M1396 previously acquired by the same thread here:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:4240 (libtsan.so.0+0x53908)
+    #1 CPLCreateOrAcquireMutexEx <null> (libgdal.so.30+0xf5bb46)
+    #2 recognize ~/face-attendance-lab/src/server.cpp:82 (face_server+0x470f2d)
+    #3 operator() ~/face-attendance-lab/src/server.cpp:116 (face_server+0x47276c)
+    #4 __invoke_impl<void, dispatch(int, Request&, Pool&)::<lambda()>&> ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:61 (face_server+0x47276c)
+    #5 __invoke_r<void, dispatch(int, Request&, Pool&)::<lambda()>&> ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:111 (face_server+0x47276c)
+    #6 _M_invoke ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_function.h:290 (face_server+0x47276c)
+    #7 std::function<void ()>::operator()() const ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_function.h:590 (face_server+0x473e33)
+    #8 Pool::Pool()::{lambda()#1}::operator()() const ~/face-attendance-lab/src/server.cpp:47 (face_server+0x473e33)
+    #9 void std::__invoke_impl<void, Pool::Pool()::{lambda()#1}>(std::__invoke_other, Pool::Pool()::{lambda()#1}&&) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:61 (face_server+0x473e5f)
+    #10 std::__invoke_result<Pool::Pool()::{lambda()#1}>::type std::__invoke<Pool::Pool()::{lambda()#1}>(Pool::Pool()::{lambda()#1}&&) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:96 (face_server+0x473e5f)
+    #11 void std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:253 (face_server+0x473e5f)
+    #12 std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> >::operator()() ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:260 (face_server+0x473e5f)
+    #13 std::thread::_State_impl<std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> > >::_M_run() ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:211 (face_server+0x473e5f)
+    #14 execute_native_thread_routine <null> (face_server+0x5a27f3)
+
+  Mutex M1396 acquired here while holding mutex M1397 in thread T2:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:4240 (libtsan.so.0+0x53908)
+    #1 CPLCreateOrAcquireMutexEx <null> (libgdal.so.30+0xf5bb46)
+    #2 recognize ~/face-attendance-lab/src/server.cpp:82 (face_server+0x470f2d)
+    #3 operator() ~/face-attendance-lab/src/server.cpp:116 (face_server+0x47276c)
+    #4 __invoke_impl<void, dispatch(int, Request&, Pool&)::<lambda()>&> ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:61 (face_server+0x47276c)
+    #5 __invoke_r<void, dispatch(int, Request&, Pool&)::<lambda()>&> ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:111 (face_server+0x47276c)
+    #6 _M_invoke ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_function.h:290 (face_server+0x47276c)
+    #7 std::function<void ()>::operator()() const ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_function.h:590 (face_server+0x473e33)
+    #8 Pool::Pool()::{lambda()#1}::operator()() const ~/face-attendance-lab/src/server.cpp:47 (face_server+0x473e33)
+    #9 void std::__invoke_impl<void, Pool::Pool()::{lambda()#1}>(std::__invoke_other, Pool::Pool()::{lambda()#1}&&) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:61 (face_server+0x473e5f)
+    #10 std::__invoke_result<Pool::Pool()::{lambda()#1}>::type std::__invoke<Pool::Pool()::{lambda()#1}>(Pool::Pool()::{lambda()#1}&&) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:96 (face_server+0x473e5f)
+    #11 void std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:253 (face_server+0x473e5f)
+    #12 std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> >::operator()() ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:260 (face_server+0x473e5f)
+    #13 std::thread::_State_impl<std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> > >::_M_run() ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:211 (face_server+0x473e5f)
+    #14 execute_native_thread_routine <null> (face_server+0x5a27f3)
+
+  Mutex M1397 previously acquired by the same thread here:
+    #0 pthread_mutex_lock ../../../../src/libsanitizer/sanitizer_common/sanitizer_common_interceptors.inc:4240 (libtsan.so.0+0x53908)
+    #1 CPLAcquireMutex <null> (libgdal.so.30+0xf5b8ba)
+    #2 recognize ~/face-attendance-lab/src/server.cpp:82 (face_server+0x470f2d)
+    #3 operator() ~/face-attendance-lab/src/server.cpp:116 (face_server+0x47276c)
+    #4 __invoke_impl<void, dispatch(int, Request&, Pool&)::<lambda()>&> ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:61 (face_server+0x47276c)
+    #5 __invoke_r<void, dispatch(int, Request&, Pool&)::<lambda()>&> ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:111 (face_server+0x47276c)
+    #6 _M_invoke ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_function.h:290 (face_server+0x47276c)
+    #7 std::function<void ()>::operator()() const ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_function.h:590 (face_server+0x473e33)
+    #8 Pool::Pool()::{lambda()#1}::operator()() const ~/face-attendance-lab/src/server.cpp:47 (face_server+0x473e33)
+    #9 void std::__invoke_impl<void, Pool::Pool()::{lambda()#1}>(std::__invoke_other, Pool::Pool()::{lambda()#1}&&) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:61 (face_server+0x473e5f)
+    #10 std::__invoke_result<Pool::Pool()::{lambda()#1}>::type std::__invoke<Pool::Pool()::{lambda()#1}>(Pool::Pool()::{lambda()#1}&&) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/invoke.h:96 (face_server+0x473e5f)
+    #11 void std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> >::_M_invoke<0ul>(std::_Index_tuple<0ul>) ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:253 (face_server+0x473e5f)
+    #12 std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> >::operator()() ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:260 (face_server+0x473e5f)
+    #13 std::thread::_State_impl<std::thread::_Invoker<std::tuple<Pool::Pool()::{lambda()#1}> > >::_M_run() ~/face-attendance-lab/.deps/usr/include/c++/11/bits/std_thread.h:211 (face_server+0x473e5f)
+    #14 execute_native_thread_routine <null> (face_server+0x5a27f3)
+
+  Thread T2 (tid=4179, running) created by main thread at:
+    #0 pthread_create ../../../../src/libsanitizer/tsan/tsan_interceptors_posix.cpp:969 (libtsan.so.0+0x605b8)
+    #1 std::thread::_M_start_thread(std::unique_ptr<std::thread::_State, std::default_delete<std::thread::_State> >, void (*)()) <null> (face_server+0x5a28c8)
+    #2 std::thread& std::vector<std::thread, std::allocator<std::thread> >::emplace_back<Pool::Pool()::{lambda()#1}>(Pool::Pool()::{lambda()#1}&&) <null> (face_server+0x477c23)
+    #3 Pool::Pool() <null> (face_server+0x477e54)
+    #4 main ~/face-attendance-lab/src/server.cpp:258 (face_server+0x46f159)
+
+SUMMARY: ThreadSanitizer: lock-order-inversion (potential deadlock) (~/face-attendance-lab/.deps/usr/lib/libgdal.so.30+0xf5b8ba) in CPLAcquireMutex
+==================
+TLV >1000, early passwords, bad token, >4 MiB, large PNG, >16KiB half-close + empty gallery OK
+idle timeout 20.06s OK
+500 invalid uploads: decoded/rejected busy 402 98 fd counts 7 7
+concurrent same-name registration + preflight rejection OK
+42 concurrent authenticated uploads, queue full replies 8 OK
+registration, duplicate, login, roles, mismatched photo OK
+edit invalid/missing/unchanged/unauthorized OK
+12 concurrent real image jobs + 100 pings, 6 rows each, 12 unique IDs, query/edit OK
+ThreadSanitizer: reported 2 warnings
+Traceback (most recent call last):
+  File "/tmp/face-test/scripts/verify.py", line 199, in <module>
+    stop(p)
+  File "/tmp/face-test/scripts/verify.py", line 51, in stop
+    try: assert p.wait(timeout=25)==0
+AssertionError
+Traceback (most recent call last):
+  File "<stdin>", line 18, in <module>
+  File "/usr/lib/python3.10/subprocess.py", line 526, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['bash', '-ec', 'source scripts/env.sh; timeout 420 python3 -u scripts/verify.py']' returned non-zero exit status 1.

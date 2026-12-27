@@ -1,5 +1,17 @@
-# Keep Linux entry points portable across Windows and Ubuntu.
+* text=auto
 *.sh text eol=lf
+*.tsan text eol=lf
 *.py text eol=lf
 *.md text eol=lf
 *.json text eol=lf
+*.cpp text eol=lf
+*.hpp text eol=lf
+*.inc text eol=lf
+*.sql text eol=lf
+CMakeLists.txt text eol=lf
+.gitattributes text eol=lf
+.gitignore text eol=lf
+# Preserve historical evidence and model checksums byte-for-byte.
+results/** -text
+*.jpg binary
+*.png binary

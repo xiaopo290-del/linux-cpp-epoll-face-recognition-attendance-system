@@ -79,6 +79,16 @@
       "change": "Evaluated all 6,000 LFW pairs with the project’s C++ pipeline. Added a [Python dlib control](scripts/lfw_control.py), [per-fold results](results/by_fold.csv) and [checks for invalid evaluation files](scripts/test_audit.py).",
       "benefit": "All 300 original rows matched the full rerun exactly. The additional 5,700 pairs exposed 16 false accepts and 39 more false rejections. The [review list](results/review_cases.csv) identifies each error and unscored pair.",
       "limit": "LFW measures pair verification. A deployment would need separate tests for gallery search, camera capture, spoof resistance and real attendance conditions."
+    },
+    {
+      "id": "v0.9",
+      "title": "Backpressure, bounded work and recoverable enrollment",
+      "label": "Service reliability",
+      "gain": "Bounded I/O and jobs",
+      "risk": "One scan at a time",
+      "change": "Buffer partial writes with EPOLLOUT, move authentication and SQL to a separate pool, validate image headers before decoding, and publish feature files with fsync and atomic rename.",
+      "benefit": "A slow connection no longer holds up other clients while waiting to write. Copy-on-write snapshots give 1:1 checks a direct ID lookup. The evaluator records per-image face counts and shares its cache across four processes.",
+      "limit": "The server accepts one outstanding anonymous scan to protect the image queue. Shared inference still runs under a mutex. A lost commit acknowledgment requires reconciliation between MySQL and the feature directory."
     }
   ]
 }
