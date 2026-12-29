@@ -2,6 +2,8 @@
 
 **C++17 client–server architecture · Nonblocking TCP · Worker thread pool · OpenCV · dlib · MySQL**
 
+**[Versions](versions/)** · [Slide view](docs/milestones.svg) · [v0.1](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/tree/v0.1) · [v0.2](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/tree/v0.2) · [v0.3](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/tree/v0.3) · [v0.4](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/tree/v0.4) · [v0.5](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/tree/v0.5) · [v0.6](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/tree/v0.6) · [v0.7](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/tree/v0.7) · [v0.8](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/tree/v0.8) · [v0.9](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/tree/v0.9)
+
 The server uses `epoll` to monitor multiple TCP connections. When a client sends only part of a message, the event loop saves those bytes and continues serving other clients. Once a photo upload is complete, the server passes it to a worker through a bounded queue.
 
 OpenCV and dlib turn each face into a 128-dimensional descriptor. The server verifies a claimed identity (1:1) or searches enrolled users (1:N), then records successful check-ins in MySQL. The project includes concurrency regression tests and a 6,000-pair LFW verification benchmark.

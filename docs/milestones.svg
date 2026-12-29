@@ -1,0 +1,294 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+<title id="title">Facial recognition attendance on Linux • v0.1 to v0.9</title>
+<desc id="desc">Nine tagged milestones, from TCP sockets and TLV framing to service reliability, with implementation details and Git commit IDs.</desc>
+<rect x="0" y="0" width="1600" height="900" fill="#091625" rx="0"/>
+<rect x="0" y="0" width="1600" height="6" fill="#63E4DB" rx="0"/>
+<circle cx="1152" cy="33" r="1" fill="#25415B"/>
+<circle cx="1152" cy="52" r="1" fill="#25415B"/>
+<circle cx="1152" cy="71" r="1" fill="#25415B"/>
+<circle cx="1152" cy="90" r="1" fill="#25415B"/>
+<circle cx="1152" cy="109" r="1" fill="#25415B"/>
+<circle cx="1152" cy="128" r="1" fill="#25415B"/>
+<circle cx="1152" cy="147" r="1" fill="#25415B"/>
+<circle cx="1171" cy="33" r="1" fill="#25415B"/>
+<circle cx="1171" cy="52" r="1" fill="#25415B"/>
+<circle cx="1171" cy="71" r="1" fill="#25415B"/>
+<circle cx="1171" cy="90" r="1" fill="#25415B"/>
+<circle cx="1171" cy="109" r="1" fill="#25415B"/>
+<circle cx="1171" cy="128" r="1" fill="#25415B"/>
+<circle cx="1171" cy="147" r="1" fill="#25415B"/>
+<circle cx="1190" cy="33" r="1" fill="#25415B"/>
+<circle cx="1190" cy="52" r="1" fill="#25415B"/>
+<circle cx="1190" cy="71" r="1" fill="#25415B"/>
+<circle cx="1190" cy="90" r="1" fill="#25415B"/>
+<circle cx="1190" cy="109" r="1" fill="#25415B"/>
+<circle cx="1190" cy="128" r="1" fill="#25415B"/>
+<circle cx="1190" cy="147" r="1" fill="#25415B"/>
+<circle cx="1209" cy="33" r="1" fill="#25415B"/>
+<circle cx="1209" cy="52" r="1" fill="#25415B"/>
+<circle cx="1209" cy="71" r="1" fill="#25415B"/>
+<circle cx="1209" cy="90" r="1" fill="#25415B"/>
+<circle cx="1209" cy="109" r="1" fill="#25415B"/>
+<circle cx="1209" cy="128" r="1" fill="#25415B"/>
+<circle cx="1209" cy="147" r="1" fill="#25415B"/>
+<circle cx="1228" cy="33" r="1" fill="#25415B"/>
+<circle cx="1228" cy="52" r="1" fill="#25415B"/>
+<circle cx="1228" cy="71" r="1" fill="#25415B"/>
+<circle cx="1228" cy="90" r="1" fill="#25415B"/>
+<circle cx="1228" cy="109" r="1" fill="#25415B"/>
+<circle cx="1228" cy="128" r="1" fill="#25415B"/>
+<circle cx="1228" cy="147" r="1" fill="#25415B"/>
+<circle cx="1247" cy="33" r="1" fill="#25415B"/>
+<circle cx="1247" cy="52" r="1" fill="#25415B"/>
+<circle cx="1247" cy="71" r="1" fill="#25415B"/>
+<circle cx="1247" cy="90" r="1" fill="#25415B"/>
+<circle cx="1247" cy="109" r="1" fill="#25415B"/>
+<circle cx="1247" cy="128" r="1" fill="#25415B"/>
+<circle cx="1247" cy="147" r="1" fill="#25415B"/>
+<circle cx="1266" cy="33" r="1" fill="#25415B"/>
+<circle cx="1266" cy="52" r="1" fill="#25415B"/>
+<circle cx="1266" cy="71" r="1" fill="#25415B"/>
+<circle cx="1266" cy="90" r="1" fill="#25415B"/>
+<circle cx="1266" cy="109" r="1" fill="#25415B"/>
+<circle cx="1266" cy="128" r="1" fill="#25415B"/>
+<circle cx="1266" cy="147" r="1" fill="#25415B"/>
+<circle cx="1285" cy="33" r="1" fill="#25415B"/>
+<circle cx="1285" cy="52" r="1" fill="#25415B"/>
+<circle cx="1285" cy="71" r="1" fill="#25415B"/>
+<circle cx="1285" cy="90" r="1" fill="#25415B"/>
+<circle cx="1285" cy="109" r="1" fill="#25415B"/>
+<circle cx="1285" cy="128" r="1" fill="#25415B"/>
+<circle cx="1285" cy="147" r="1" fill="#25415B"/>
+<circle cx="1304" cy="33" r="1" fill="#25415B"/>
+<circle cx="1304" cy="52" r="1" fill="#25415B"/>
+<circle cx="1304" cy="71" r="1" fill="#25415B"/>
+<circle cx="1304" cy="90" r="1" fill="#25415B"/>
+<circle cx="1304" cy="109" r="1" fill="#25415B"/>
+<circle cx="1304" cy="128" r="1" fill="#25415B"/>
+<circle cx="1304" cy="147" r="1" fill="#25415B"/>
+<circle cx="1323" cy="33" r="1" fill="#25415B"/>
+<circle cx="1323" cy="52" r="1" fill="#25415B"/>
+<circle cx="1323" cy="71" r="1" fill="#25415B"/>
+<circle cx="1323" cy="90" r="1" fill="#25415B"/>
+<circle cx="1323" cy="109" r="1" fill="#25415B"/>
+<circle cx="1323" cy="128" r="1" fill="#25415B"/>
+<circle cx="1323" cy="147" r="1" fill="#25415B"/>
+<circle cx="1342" cy="33" r="1" fill="#25415B"/>
+<circle cx="1342" cy="52" r="1" fill="#25415B"/>
+<circle cx="1342" cy="71" r="1" fill="#25415B"/>
+<circle cx="1342" cy="90" r="1" fill="#25415B"/>
+<circle cx="1342" cy="109" r="1" fill="#25415B"/>
+<circle cx="1342" cy="128" r="1" fill="#25415B"/>
+<circle cx="1342" cy="147" r="1" fill="#25415B"/>
+<circle cx="1361" cy="33" r="1" fill="#25415B"/>
+<circle cx="1361" cy="52" r="1" fill="#25415B"/>
+<circle cx="1361" cy="71" r="1" fill="#25415B"/>
+<circle cx="1361" cy="90" r="1" fill="#25415B"/>
+<circle cx="1361" cy="109" r="1" fill="#25415B"/>
+<circle cx="1361" cy="128" r="1" fill="#25415B"/>
+<circle cx="1361" cy="147" r="1" fill="#25415B"/>
+<circle cx="1380" cy="33" r="1" fill="#25415B"/>
+<circle cx="1380" cy="52" r="1" fill="#25415B"/>
+<circle cx="1380" cy="71" r="1" fill="#25415B"/>
+<circle cx="1380" cy="90" r="1" fill="#25415B"/>
+<circle cx="1380" cy="109" r="1" fill="#25415B"/>
+<circle cx="1380" cy="128" r="1" fill="#25415B"/>
+<circle cx="1380" cy="147" r="1" fill="#25415B"/>
+<circle cx="1399" cy="33" r="1" fill="#25415B"/>
+<circle cx="1399" cy="52" r="1" fill="#25415B"/>
+<circle cx="1399" cy="71" r="1" fill="#25415B"/>
+<circle cx="1399" cy="90" r="1" fill="#25415B"/>
+<circle cx="1399" cy="109" r="1" fill="#25415B"/>
+<circle cx="1399" cy="128" r="1" fill="#25415B"/>
+<circle cx="1399" cy="147" r="1" fill="#25415B"/>
+<circle cx="1418" cy="33" r="1" fill="#25415B"/>
+<circle cx="1418" cy="52" r="1" fill="#25415B"/>
+<circle cx="1418" cy="71" r="1" fill="#25415B"/>
+<circle cx="1418" cy="90" r="1" fill="#25415B"/>
+<circle cx="1418" cy="109" r="1" fill="#25415B"/>
+<circle cx="1418" cy="128" r="1" fill="#25415B"/>
+<circle cx="1418" cy="147" r="1" fill="#25415B"/>
+<circle cx="1437" cy="33" r="1" fill="#25415B"/>
+<circle cx="1437" cy="52" r="1" fill="#25415B"/>
+<circle cx="1437" cy="71" r="1" fill="#25415B"/>
+<circle cx="1437" cy="90" r="1" fill="#25415B"/>
+<circle cx="1437" cy="109" r="1" fill="#25415B"/>
+<circle cx="1437" cy="128" r="1" fill="#25415B"/>
+<circle cx="1437" cy="147" r="1" fill="#25415B"/>
+<circle cx="1456" cy="33" r="1" fill="#25415B"/>
+<circle cx="1456" cy="52" r="1" fill="#25415B"/>
+<circle cx="1456" cy="71" r="1" fill="#25415B"/>
+<circle cx="1456" cy="90" r="1" fill="#25415B"/>
+<circle cx="1456" cy="109" r="1" fill="#25415B"/>
+<circle cx="1456" cy="128" r="1" fill="#25415B"/>
+<circle cx="1456" cy="147" r="1" fill="#25415B"/>
+<circle cx="1475" cy="33" r="1" fill="#25415B"/>
+<circle cx="1475" cy="52" r="1" fill="#25415B"/>
+<circle cx="1475" cy="71" r="1" fill="#25415B"/>
+<circle cx="1475" cy="90" r="1" fill="#25415B"/>
+<circle cx="1475" cy="109" r="1" fill="#25415B"/>
+<circle cx="1475" cy="128" r="1" fill="#25415B"/>
+<circle cx="1475" cy="147" r="1" fill="#25415B"/>
+<circle cx="1494" cy="33" r="1" fill="#25415B"/>
+<circle cx="1494" cy="52" r="1" fill="#25415B"/>
+<circle cx="1494" cy="71" r="1" fill="#25415B"/>
+<circle cx="1494" cy="90" r="1" fill="#25415B"/>
+<circle cx="1494" cy="109" r="1" fill="#25415B"/>
+<circle cx="1494" cy="128" r="1" fill="#25415B"/>
+<circle cx="1494" cy="147" r="1" fill="#25415B"/>
+<circle cx="1513" cy="33" r="1" fill="#25415B"/>
+<circle cx="1513" cy="52" r="1" fill="#25415B"/>
+<circle cx="1513" cy="71" r="1" fill="#25415B"/>
+<circle cx="1513" cy="90" r="1" fill="#25415B"/>
+<circle cx="1513" cy="109" r="1" fill="#25415B"/>
+<circle cx="1513" cy="128" r="1" fill="#25415B"/>
+<circle cx="1513" cy="147" r="1" fill="#25415B"/>
+<circle cx="1532" cy="33" r="1" fill="#25415B"/>
+<circle cx="1532" cy="52" r="1" fill="#25415B"/>
+<circle cx="1532" cy="71" r="1" fill="#25415B"/>
+<circle cx="1532" cy="90" r="1" fill="#25415B"/>
+<circle cx="1532" cy="109" r="1" fill="#25415B"/>
+<circle cx="1532" cy="128" r="1" fill="#25415B"/>
+<circle cx="1532" cy="147" r="1" fill="#25415B"/>
+<circle cx="1551" cy="33" r="1" fill="#25415B"/>
+<circle cx="1551" cy="52" r="1" fill="#25415B"/>
+<circle cx="1551" cy="71" r="1" fill="#25415B"/>
+<circle cx="1551" cy="90" r="1" fill="#25415B"/>
+<circle cx="1551" cy="109" r="1" fill="#25415B"/>
+<circle cx="1551" cy="128" r="1" fill="#25415B"/>
+<circle cx="1551" cy="147" r="1" fill="#25415B"/>
+<polyline fill="none" stroke="#63E4DB" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="1387,38 1366,38 1366,61"/>
+<polyline fill="none" stroke="#63E4DB" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="1387,154 1366,154 1366,131"/>
+<polyline fill="none" stroke="#82BCFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="1430,43 1402,50 1388,70 1391,107 1405,131 1420,145 1430,149"/>
+<polyline fill="none" stroke="#39799A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="1430,43 1430,74 1402,50 1406,73 1388,70 1400,87 1391,107 1419,110 1405,131 1417,125 1420,145"/>
+<polyline fill="none" stroke="#39799A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="1430,74 1406,73 1400,87 1422,90 1430,74"/>
+<polyline fill="none" stroke="#39799A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="1430,105 1422,90 1419,110 1430,113 1430,105"/>
+<polyline fill="none" stroke="#39799A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="1430,113 1417,125 1430,133 1420,145"/>
+<circle cx="1430" cy="43" r="3" fill="#63E4DB"/>
+<circle cx="1402" cy="50" r="3" fill="#63E4DB"/>
+<circle cx="1388" cy="70" r="3" fill="#63E4DB"/>
+<circle cx="1391" cy="107" r="3" fill="#63E4DB"/>
+<circle cx="1405" cy="131" r="3" fill="#63E4DB"/>
+<circle cx="1420" cy="145" r="3" fill="#63E4DB"/>
+<circle cx="1430" cy="113" r="3" fill="#63E4DB"/>
+<circle cx="1417" cy="125" r="3" fill="#63E4DB"/>
+<circle cx="1430" cy="74" r="3" fill="#63E4DB"/>
+<circle cx="1406" cy="73" r="3" fill="#63E4DB"/>
+<circle cx="1400" cy="87" r="3" fill="#63E4DB"/>
+<circle cx="1422" cy="90" r="3" fill="#63E4DB"/>
+<circle cx="1419" cy="110" r="3" fill="#63E4DB"/>
+<polyline fill="none" stroke="#63E4DB" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="1473,38 1494,38 1494,61"/>
+<polyline fill="none" stroke="#63E4DB" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="1473,154 1494,154 1494,131"/>
+<polyline fill="none" stroke="#82BCFF" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="1430,43 1458,50 1472,70 1469,107 1455,131 1440,145 1430,149"/>
+<polyline fill="none" stroke="#39799A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="1430,43 1430,74 1458,50 1454,73 1472,70 1460,87 1469,107 1441,110 1455,131 1443,125 1440,145"/>
+<polyline fill="none" stroke="#39799A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="1430,74 1454,73 1460,87 1438,90 1430,74"/>
+<polyline fill="none" stroke="#39799A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="1430,105 1438,90 1441,110 1430,113 1430,105"/>
+<polyline fill="none" stroke="#39799A" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="1430,113 1443,125 1430,133 1440,145"/>
+<circle cx="1430" cy="43" r="3" fill="#63E4DB"/>
+<circle cx="1458" cy="50" r="3" fill="#63E4DB"/>
+<circle cx="1472" cy="70" r="3" fill="#63E4DB"/>
+<circle cx="1469" cy="107" r="3" fill="#63E4DB"/>
+<circle cx="1455" cy="131" r="3" fill="#63E4DB"/>
+<circle cx="1440" cy="145" r="3" fill="#63E4DB"/>
+<circle cx="1430" cy="113" r="3" fill="#63E4DB"/>
+<circle cx="1443" cy="125" r="3" fill="#63E4DB"/>
+<circle cx="1430" cy="74" r="3" fill="#63E4DB"/>
+<circle cx="1454" cy="73" r="3" fill="#63E4DB"/>
+<circle cx="1460" cy="87" r="3" fill="#63E4DB"/>
+<circle cx="1438" cy="90" r="3" fill="#63E4DB"/>
+<circle cx="1441" cy="110" r="3" fill="#63E4DB"/>
+<polyline fill="none" stroke="#63E4DB" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" points="1349,97 1511,97"/>
+<text x="68" y="56" font-family="Consolas, monospace" font-weight="600" font-size="20" fill="#63E4DB">PROJECT HISTORY    /    LINUX   +   C++17</text>
+<text x="65" y="120" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="53" fill="#F5FAFF">Facial Recognition Attendance System</text>
+<text x="68" y="162" font-family="Consolas, monospace" font-weight="400" font-size="23" fill="#ADBFD6">TCP   /   epoll   /   OpenCV   /   dlib   /   MySQL</text>
+<rect x="56" y="192" width="1488" height="53" fill="#14283D" rx="7"/>
+<text x="112" y="226" font-family="Consolas, monospace" font-weight="600" font-size="19" fill="#ADBFD6">VERSION</text>
+<text x="328" y="226" font-family="Consolas, monospace" font-weight="600" font-size="19" fill="#ADBFD6">ENGINEERING MILESTONE</text>
+<text x="964" y="226" font-family="Consolas, monospace" font-weight="600" font-size="19" fill="#ADBFD6">IMPLEMENTATION OR RESULT</text>
+<text x="1390" y="226" font-family="Consolas, monospace" font-weight="600" font-size="19" fill="#ADBFD6">COMMIT</text>
+<polyline fill="none" stroke="#397799" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="88,280 88,784"/>
+<g id="version-0-1">
+<polyline fill="none" stroke="#243A50" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" points="112,310 1542,310"/>
+<circle cx="88" cy="279" r="9" fill="#82BCFF"/>
+<circle cx="88" cy="279" r="5" fill="#091625"/>
+<text x="116" y="288" font-family="Consolas, monospace" font-weight="600" font-size="28" fill="#82BCFF">v0.1</text>
+<text x="328" y="288" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="26" fill="#F5FAFF">TCP Sockets and TLV Framing</text>
+<text x="964" y="288" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="24" fill="#D5E2EF">8-byte frame header</text>
+<text x="1390" y="288" font-family="Consolas, monospace" font-weight="400" font-size="23" fill="#82BCFF">619d916</text>
+</g>
+<g id="version-0-2">
+<polyline fill="none" stroke="#243A50" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" points="112,373 1542,373"/>
+<circle cx="88" cy="342" r="9" fill="#82BCFF"/>
+<circle cx="88" cy="342" r="5" fill="#091625"/>
+<text x="116" y="351" font-family="Consolas, monospace" font-weight="600" font-size="28" fill="#82BCFF">v0.2</text>
+<text x="328" y="351" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="26" fill="#F5FAFF">MySQL Schema and User Accounts</text>
+<text x="964" y="351" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="24" fill="#D5E2EF">3 linked database tables</text>
+<text x="1390" y="351" font-family="Consolas, monospace" font-weight="400" font-size="23" fill="#82BCFF">0e822b7</text>
+</g>
+<g id="version-0-3">
+<polyline fill="none" stroke="#243A50" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" points="112,436 1542,436"/>
+<circle cx="88" cy="405" r="9" fill="#82BCFF"/>
+<circle cx="88" cy="405" r="5" fill="#091625"/>
+<text x="116" y="414" font-family="Consolas, monospace" font-weight="600" font-size="28" fill="#82BCFF">v0.3</text>
+<text x="328" y="414" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="26" fill="#F5FAFF">Nonblocking epoll and Partial Reads</text>
+<text x="964" y="414" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="24" fill="#D5E2EF">Per-connection buffers</text>
+<text x="1390" y="414" font-family="Consolas, monospace" font-weight="400" font-size="23" fill="#82BCFF">eac8aa6</text>
+</g>
+<g id="version-0-4">
+<polyline fill="none" stroke="#243A50" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" points="112,499 1542,499"/>
+<circle cx="88" cy="468" r="9" fill="#82BCFF"/>
+<circle cx="88" cy="468" r="5" fill="#091625"/>
+<text x="116" y="477" font-family="Consolas, monospace" font-weight="600" font-size="28" fill="#82BCFF">v0.4</text>
+<text x="328" y="477" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="26" fill="#F5FAFF">Face Descriptors and Matching</text>
+<text x="964" y="477" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="24" fill="#D5E2EF">128-D face descriptors</text>
+<text x="1390" y="477" font-family="Consolas, monospace" font-weight="400" font-size="23" fill="#82BCFF">920c443</text>
+</g>
+<g id="version-0-5">
+<polyline fill="none" stroke="#243A50" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" points="112,562 1542,562"/>
+<circle cx="88" cy="531" r="9" fill="#82BCFF"/>
+<circle cx="88" cy="531" r="5" fill="#091625"/>
+<text x="116" y="540" font-family="Consolas, monospace" font-weight="600" font-size="28" fill="#82BCFF">v0.5</text>
+<text x="328" y="540" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="26" fill="#F5FAFF">LFW Evaluation Pipeline</text>
+<text x="964" y="540" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="24" fill="#D5E2EF">10 folds, 4 processes</text>
+<text x="1390" y="540" font-family="Consolas, monospace" font-weight="400" font-size="23" fill="#82BCFF">a9965dd</text>
+</g>
+<g id="version-0-6">
+<polyline fill="none" stroke="#243A50" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" points="112,625 1542,625"/>
+<circle cx="88" cy="594" r="9" fill="#82BCFF"/>
+<circle cx="88" cy="594" r="5" fill="#091625"/>
+<text x="116" y="603" font-family="Consolas, monospace" font-weight="600" font-size="28" fill="#82BCFF">v0.6</text>
+<text x="328" y="603" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="26" fill="#F5FAFF">Thread Pool and Attendance Service</text>
+<text x="964" y="603" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="24" fill="#D5E2EF">2 workers, 32 queue slots</text>
+<text x="1390" y="603" font-family="Consolas, monospace" font-weight="400" font-size="23" fill="#82BCFF">3d9f6d4</text>
+</g>
+<g id="version-0-7">
+<polyline fill="none" stroke="#243A50" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" points="112,688 1542,688"/>
+<circle cx="88" cy="657" r="9" fill="#82BCFF"/>
+<circle cx="88" cy="657" r="5" fill="#091625"/>
+<text x="116" y="666" font-family="Consolas, monospace" font-weight="600" font-size="28" fill="#82BCFF">v0.7</text>
+<text x="328" y="666" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="26" fill="#F5FAFF">Regression Tests and 300 LFW Pairs</text>
+<text x="964" y="666" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="24" fill="#D5E2EF">12 check-ins · 12 distinct IDs</text>
+<text x="1390" y="666" font-family="Consolas, monospace" font-weight="400" font-size="23" fill="#82BCFF">e19c628</text>
+</g>
+<g id="version-0-8">
+<polyline fill="none" stroke="#243A50" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" points="112,751 1542,751"/>
+<circle cx="88" cy="720" r="9" fill="#82BCFF"/>
+<circle cx="88" cy="720" r="5" fill="#091625"/>
+<text x="116" y="729" font-family="Consolas, monospace" font-weight="600" font-size="28" fill="#82BCFF">v0.8</text>
+<text x="328" y="729" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="26" fill="#F5FAFF">Full LFW Benchmark and Error Analysis</text>
+<text x="964" y="729" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="24" fill="#D5E2EF">5,391 scored · 609 unscored</text>
+<text x="1390" y="729" font-family="Consolas, monospace" font-weight="400" font-size="23" fill="#82BCFF">4c5a834</text>
+</g>
+<g id="version-0-9">
+<rect x="56" y="753" width="1488" height="60" fill="#10353E" rx="7"/>
+<circle cx="88" cy="783" r="9" fill="#63E4DB"/>
+<circle cx="88" cy="783" r="5" fill="#F5FAFF"/>
+<text x="116" y="792" font-family="Consolas, monospace" font-weight="600" font-size="28" fill="#63E4DB">v0.9</text>
+<text x="328" y="792" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="26" fill="#F5FAFF">Backpressure and Service Reliability</text>
+<text x="964" y="792" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="24" fill="#D5E2EF">42 uploads · 8 busy replies</text>
+<text x="1390" y="792" font-family="Consolas, monospace" font-weight="400" font-size="23" fill="#63E4DB">95a48fe</text>
+</g>
+<rect x="69" y="851" width="26" height="3" fill="#63E4DB" rx="0"/>
+<text x="115" y="860" font-family="Consolas, monospace" font-weight="400" font-size="20" fill="#ADBFD6">github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system</text>
+<text x="1350" y="860" font-family="Consolas, monospace" font-weight="600" font-size="22" fill="#63E4DB">v0.1 — v0.9</text>
+</svg>
