@@ -1,5 +1,5 @@
-"""独立的 dlib Python 5 点对照。仅输出配对分数和未检出原因。
-用法见复测报告。可选 --cache 保存按模型、路径和图像内容区分的向量，限私有目录。默认只在内存计算。
+"""Independent 5-point Python dlib control evaluator. Outputs per-pair scores and detection counts.
+Optional --cache stores descriptors keyed by model, path, and file bytes (keep in a private directory); defaults to in-memory only.
 """
 import argparse, csv, hashlib, multiprocessing as mp, os, tempfile
 from pathlib import Path

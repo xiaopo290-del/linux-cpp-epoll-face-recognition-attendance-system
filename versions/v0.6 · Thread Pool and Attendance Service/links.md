@@ -7,4 +7,4 @@ The server hands each completed upload to a single worker. The worker extracts t
 - [src/server.cpp](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/blob/v0.6/src/server.cpp)
 - [src/db.cpp](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/blob/v0.6/src/db.cpp)
 
-[All nine milestones](../) · [Project history](../../README.md#version-history)
+[All ten milestones](../) · [Project history](../../README.md#version-history)

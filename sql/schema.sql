@@ -1,3 +1,6 @@
+-- Face Attendance System v1.0 MySQL Schema
+-- Tables: user_info (with explicit role), face_features (VARCHAR(255) path + 1056-byte BLOB),
+-- and attendance (indexed on user_id, check_time).
 CREATE TABLE IF NOT EXISTS user_info (
   id INT AUTO_INCREMENT PRIMARY KEY,
   username VARCHAR(50) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,

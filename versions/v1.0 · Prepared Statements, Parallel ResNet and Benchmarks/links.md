@@ -1,6 +1,6 @@
 # v1.0 · Prepared Statements, Parallel ResNet and Benchmarks
 
-[Source at v1.0](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/tree/v1.0) · [Changes since v0.9](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/compare/v0.9...v1.0)
+[Source at v1.0](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/tree/v1.0) · [Changes since v0.9](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/compare/v0.9...v1.0) · [Commit f6e0c89](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/commit/f6e0c892b0bdca44e9fcf8b5139269bdda82f65d)
 
 Upgraded the data-access layer to MySQL C API prepared statements (`MYSQL_STMT`) with a bounded thread-safe `DbPool`, widened `feature_path` to `VARCHAR(255)` with 1,056-byte `feature_blob` dual-write consistency and explicit `user_info.role`, replaced the global ResNet inference mutex with lock-free `thread_local` model instances (`FACE_SERIAL_NET=1` A/B toggle), added 10-fold CV calibrated cosine mode (`--calibrated-cosine`, `>= 0.9100`), `sigaction` + `eventfd` instant shutdown, and 15-second token TTL.
 

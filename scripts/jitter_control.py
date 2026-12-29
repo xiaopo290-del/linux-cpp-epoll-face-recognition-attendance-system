@@ -1,4 +1,4 @@
-"""补充试验：四张上游样图；不将小样本成功率算作 LFW 成绩。"""
+"""Supplementary jitter check on four upstream sample images (not reported as LFW accuracy)."""
 from pathlib import Path
 import dlib, numpy as np, csv, sys, time
 def compare(source, models, dst):

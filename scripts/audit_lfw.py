@@ -96,7 +96,7 @@ def measure(rows,metric):
         specificity=tn/(fp+tn),F1=2*tp/(2*tp+fp+fn),roc_auc=auc(ok,metric))
 
 def run(folder,out=None):
-    out=out or folder/'audit-v09'
+    out=out or folder/'audit-v10'
     require(out.resolve()!=folder.resolve(),'use a separate output directory')
     out.mkdir(parents=True,exist_ok=True)
     lines=(folder/'pairs.txt').read_text(encoding='utf8').splitlines()

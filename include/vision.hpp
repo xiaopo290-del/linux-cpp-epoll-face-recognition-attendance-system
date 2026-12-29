@@ -5,7 +5,7 @@
 #include <stdexcept>
 struct FaceCountError : std::runtime_error {
     size_t count;
-    explicit FaceCountError(size_t n):std::runtime_error("请上传恰好一张清晰正脸"),count(n){}
+    explicit FaceCountError(size_t n):std::runtime_error("upload an image with exactly one frontal face"),count(n){}
 };
 using Embedding=std::array<float,128>;
 struct Feature {

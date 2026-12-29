@@ -7,4 +7,4 @@ The regression verifies database writes and a 1:N lookup after restart. A separa
 - [results/verification.log](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/blob/v0.7/results/verification.log)
 - [results/lfw300.csv](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/blob/v0.7/results/lfw300.csv)
 
-[All nine milestones](../) · [Project history](../../README.md#version-history)
+[All ten milestones](../) · [Project history](../../README.md#version-history)

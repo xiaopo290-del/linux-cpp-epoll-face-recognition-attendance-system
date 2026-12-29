@@ -172,7 +172,7 @@ Commit the JSON and README together. The generator runs locally with the Python 
 1. **Receive.** The local client requests a 32-byte upload token (valid for 15 seconds) and returns it on the same connection. Frames use an explicit `int32_t` network-order TLV header (`type`, `length`) with up to 1,000 bytes per chunk and a 4 MiB image limit. The `epoll` loop closes stalled requests after 20 seconds without progress, caps total pending time at 120 seconds, watches up to 256 pending connections, and resumes partial replies on `EPOLLOUT`. Workers enforce a five-second write deadline, and `sigaction` + `eventfd` wakes the loop immediately on `SIGINT`/`SIGTERM`.
 2. **Align.** Only JPEG and PNG inputs up to 8,192 pixels per side and 16 million pixels total pass the header check. OpenCV decodes the image (with internal threading disabled via `cv::setNumThreads(0)`) and caps its longest side at 900 pixels. dlib HOG detects faces on an equalized grayscale image. With exactly one detection, the 68-point shape predictor locates landmarks on the color image and aligns a 150 × 150 face crop.
 3. **Match.** Each image worker runs its own `thread_local` ResNet instance (`FACE_SERIAL_NET=1` restores the legacy global mutex for A/B benchmarking) to extract a 128-dimensional descriptor. A 1:1 check compares against the signed-in user's descriptor via a copy-on-write snapshot; a 1:N scan searches all enrolled descriptors for the closest match. The server defaults to Euclidean distance `<= 0.60`, and also provides `--calibrated-cosine` (`cosine >= 0.9100`, calibrated via 10-fold CV on LFW).
-4. **Record.** Every SQL statement runs through parameterized `MYSQL_STMT` prepared statements over a bounded, thread-safe `DbPool` (`FACE_DB_POOL_SIZE`, default 8). `user_info` stores explicit `role ENUM('normal','admin')` alongside salted `crypt_r` hashes; `face_features` widens `feature_path` to `VARCHAR(255)` and dual-writes the exact 1,056-byte descriptor binary into `feature_blob` (`BLOB`) alongside the atomically published file (`fsync` + `rename`); `attendance` adds the composite index `idx_attendance_user_time(user_id, attendance_time)`. At startup, the server reloads descriptors from local files with automatic fallback to `feature_blob`.
+4. **Record.** Every SQL statement runs through parameterized `MYSQL_STMT` prepared statements over a bounded, thread-safe `DbPool` (`FACE_DB_POOL_SIZE`, default 8). `user_info` stores explicit `role ENUM('normal','admin')` alongside salted `crypt_r` hashes; `face_features` widens `feature_path` to `VARCHAR(255)` and dual-writes the exact 1,056-byte descriptor binary into `feature_blob` (`BLOB`) alongside the atomically published file (`fsync` + `rename`); `attendance` adds the composite index `idx_attendance_user_time(user_id, check_time)`. At startup, the server reloads descriptors from local files with automatic fallback to `feature_blob`.
 
 **Concurrency.** Both the control pool (`FACE_CTRL_WORKERS`, default 4) and the image pool (`FACE_IMG_WORKERS`, default 4) are runtime-configurable with bounded queues (`FACE_QUEUE_CAP`, default 32). The control pool handles authentication and database queries; the image pool handles completed photo uploads without blocking short commands. Concurrent anonymous 1:N scans are capped via `FACE_MAX_ANON_SCANS` (default 1) so unauthenticated traffic cannot starve authenticated check-ins or enrollment.
 
@@ -270,8 +270,8 @@ This script builds the CMake targets, starts an isolated MySQL instance, exercis
 To run the v1.0 feature checks (schema, `role`, 1,056-byte `feature_blob` parity, SQLi rejection, 15-second token TTL, `--calibrated-cosine`, and `FACE_SERIAL_NET` toggle) against an active local database:
 
 ~~~bash
-source scripts/env.sh
 bash scripts/mysql.sh start
+source scripts/env.sh
 python3 scripts/verify_v10.py
 ~~~
 
@@ -291,7 +291,7 @@ The test VM needed a per-process address layout workaround for [TSan startup](re
 TSAN_OPTIONS="suppressions=$PWD/scripts/gdal.tsan:print_suppressions=1:second_deadlock_stack=1:halt_on_error=1" setarch "$(uname -m)" -R bash scripts/verify-vm.sh tsan
 ~~~
 
-The archived [v0.8 file hashes](results/guest-v0.8.sha256) and [v0.9 file hashes](results/guest.sha256) identify the respective inputs. Logs in Git have local paths redacted.
+The [archived v0.8](results/guest-v0.8.sha256) and [v0.9](results/guest.sha256) SHA-256 manifests identify those historical inputs; v1.0 sanitizer logs are archived in [results/v1.0/asan.log](results/v1.0/asan.log) and [results/v1.0/tsan.log](results/v1.0/tsan.log). All logs in Git have local paths redacted.
 
 </details>
 
@@ -303,7 +303,7 @@ Start the server in one terminal. Wait for `ready` and keep it running.
 bash scripts/run.sh server
 ~~~
 
-In a second terminal, use a new account name and the same demo password at each prompt.
+In a second terminal, use a new account name and the same demo password when asked.
 
 ~~~bash
 bash scripts/run.sh ping
@@ -312,6 +312,9 @@ bash scripts/run.sh punch student samples/a2.jpg
 bash scripts/run.sh punch student samples/b.jpg
 bash scripts/run.sh mine student
 bash scripts/run.sh scan samples/a2.jpg
+source scripts/env.sh
+build/face_server --version
+build/face_client --version
 ~~~
 
 The first check-in should succeed. The different-person photo should be rejected without adding a row. The `mine` command lists up to ten recent records for the signed-in user. The final command searches all enrolled users and records a match. Enrolling the same face under multiple accounts makes that search ambiguous.
@@ -352,8 +355,8 @@ python3 scripts/analyze_lfw6000_roc.py results/lfw6000.csv results/lfw6000_contr
 To run the live concurrency and 50-identity 1:N LFW gallery benchmark (requires the built server, an active MySQL instance via `scripts/mysql.sh start`, and optional `lfw/` directory for the 1:N gallery):
 
 ~~~bash
-source scripts/env.sh
 bash scripts/mysql.sh start
+source scripts/env.sh
 python3 scripts/stress_bench.py v10 .state/bench_v10.json
 ~~~
 

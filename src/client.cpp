@@ -13,29 +13,33 @@ using namespace wire;
 string image_data(const string& path) {
     if(path=="camera"){
         cv::VideoCapture cam(0);
-        if(!cam.isOpened()) throw runtime_error("未发现摄像头，请使用图片文件");
+        if(!cam.isOpened()) throw runtime_error("camera unavailable; provide an image file");
         cv::Mat img;
         for(;;){
-            if(!cam.read(img) || img.empty()) throw runtime_error("采集失败");
+            if(!cam.read(img) || img.empty()) throw runtime_error("camera capture failed");
             cv::imshow("Space = capture, Esc = cancel",img);
             int key=cv::waitKey(30);
-            if(key==27) throw runtime_error("已取消");
+            if(key==27) throw runtime_error("capture cancelled");
             if(key==32) break;
         }
         vector<unsigned char> out;
-        if(!cv::imencode(".jpg",img,out) || out.empty()) throw runtime_error("图片编码失败");
+        if(!cv::imencode(".jpg",img,out) || out.empty()) throw runtime_error("image encoding failed");
         return string(out.begin(),out.end());
     }
     ifstream in(path,ios::binary|ios::ate);
-    if(!in) throw runtime_error("图片路径不存在");
+    if(!in) throw runtime_error("image path does not exist");
     auto size=in.tellg();
-    if(size<=0 || size>streamoff(limit)) throw runtime_error("需要 1 字节至 4 MiB 图片");
+    if(size<=0 || size>streamoff(limit)) throw runtime_error("image must be between 1 byte and 4 MiB");
     string bytes(static_cast<size_t>(size),'\0');
     in.seekg(0);
-    if(!in.read(bytes.data(),size)) throw runtime_error("图片读取失败");
+    if(!in.read(bytes.data(),size)) throw runtime_error("failed to read image file");
     return bytes;
 }
 int main(int argc,char** argv) try {
+    if(argc==2 && (string(argv[1])=="--version" || string(argv[1])=="-v")){
+        cout<<"face_client "<<FACE_VERSION<<endl;
+        return 0;
+    }
     string cmd=argc>1?argv[1]:"ping";
     string host=host_address();
     int port=getenv("FACE_PORT")?port_number(getenv("FACE_PORT")):9090;
@@ -44,33 +48,33 @@ int main(int argc,char** argv) try {
     bool img=reg || cmd=="punch" || scan;
     if((!login && !img && cmd!="ping") || ((login||reg) && argc<3) ||
        (img && argc<(scan?3:4)) || (cmd=="edit" && argc!=5))
-        throw runtime_error("用法：ping | register 用户 图片 | punch 用户 图片 | scan 图片 | mine 用户 | all 管理员 | edit 管理员 编号 'YYYY-MM-DD HH:MM:SS'");
+        throw runtime_error("usage: ping | register <user> <image> | punch <user> <image> | scan <image> | mine <user> | all <admin> | edit <admin> <id> 'YYYY-MM-DD HH:MM:SS'");
     string bytes,pass;
     if(img){
         bytes=image_data(argv[scan?2:3]);
-        if(bytes.empty() || bytes.size()>limit) throw runtime_error("需要 1 字节至 4 MiB 图片");
+        if(bytes.empty() || bytes.size()>limit) throw runtime_error("image must be between 1 byte and 4 MiB");
     }
     if(login || reg){
         if(isatty(STDIN_FILENO)){
             termios old{};
-            if(tcgetattr(STDIN_FILENO,&old)) throw runtime_error("无法读取终端设置");
+            if(tcgetattr(STDIN_FILENO,&old)) throw runtime_error("failed to read terminal settings");
             auto hidden=old;
             hidden.c_lflag&=~ECHO;
-            if(tcsetattr(STDIN_FILENO,TCSAFLUSH,&hidden)) throw runtime_error("无法关闭回显");
+            if(tcsetattr(STDIN_FILENO,TCSAFLUSH,&hidden)) throw runtime_error("failed to disable terminal echo");
             struct Restore {
                 termios mode;
                 ~Restore(){tcsetattr(STDIN_FILENO,TCSANOW,&mode);cerr<<endl;}
             } restore{old};
-            cerr<<"请输入项目密码：";
-            if(!getline(cin,pass)) throw runtime_error("无法读取密码");
+            cerr<<"Password: ";
+            if(!getline(cin,pass)) throw runtime_error("failed to read password");
         } else getline(cin,pass);
     }
     int fd=socket(AF_INET,SOCK_STREAM|SOCK_CLOEXEC,0);
-    if(fd<0) throw runtime_error("创建 socket 失败");
+    if(fd<0) throw runtime_error("failed to create socket");
     Fd socket_owner(fd);
     sockaddr_in a{};a.sin_family=AF_INET;a.sin_port=htons(port);
     if(inet_pton(AF_INET,host.c_str(),&a.sin_addr)!=1 || connect(fd,(sockaddr*)&a,sizeof a))
-        throw runtime_error("连接失败，请检查服务端和端口");
+        throw runtime_error("connection failed; check server status and port");
     timeout(fd,35);
     string in;
     auto read_reply=[&]{

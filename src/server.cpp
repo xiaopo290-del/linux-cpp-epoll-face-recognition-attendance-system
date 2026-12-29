@@ -172,7 +172,7 @@ static string recognize(Request& r) {
         else if (match_mode == MatchMode::pdf_cosine) matched = (best > 0.60f);
         else matched = (best >= 0.9100f);
     }
-    if (!matched) throw runtime_error("人脸不匹配");
+    if (!matched) throw runtime_error("face mismatch");
     Id id = punch(chosen.id);
     return "attendance " + to_string(id) + " " + chosen.name + " " +
            (use_cosine ? "cosine=" : "distance=") + to_string(use_cosine ? best : -best);
@@ -267,20 +267,20 @@ static Action handle(Request& r, const Train& t) {
     } else if ((r.stage == IMAGE_REGISTER || r.stage == IMAGE_UPLOAD) && t.type == r.stage) {
         if (!r.token.empty()) {
             if (Clock::now() - r.token_issued > chrono::seconds(15))
-                throw runtime_error("token 已过期");
-            if (s != r.token) throw runtime_error("token 不匹配");
+                throw runtime_error("token expired");
+            if (s != r.token) throw runtime_error("token mismatch");
             r.token.clear();
             return Action::more;
         }
         if (s.empty()) {
-            if (r.image.empty()) throw runtime_error("图片为空");
+            if (r.image.empty()) throw runtime_error("empty image");
             return Action::worker;
         }
-        if (r.image.size() + s.size() > limit) throw runtime_error("图片超过 4 MiB");
+        if (r.image.size() + s.size() > limit) throw runtime_error("image exceeds 4 MiB");
         r.image.insert(r.image.end(), s.begin(), s.end());
         return Action::more;
     }
-    throw runtime_error("请求顺序或权限错误");
+    throw runtime_error("invalid request sequence or permission denied");
 }
 
 static bool submit_control(Pool& pool, Mailbox& box, int fd, Request& r, const Train& t) {
@@ -305,7 +305,7 @@ static bool submit_control(Pool& pool, Mailbox& box, int fd, Request& r, const T
                 else if (c.user.admin && type == ROOT_QUERY) c.response = frame(SUCCESS, history(0));
                 else if (c.user.admin && type == ROOT_EDIT) c.response = frame(SUCCESS, edit_time(value));
                 else if (!c.user.admin && type == IMAGE_UPLOAD_TOKEN) c.upload = IMAGE_UPLOAD;
-                else throw runtime_error("请求顺序或权限错误");
+                else throw runtime_error("invalid request sequence or permission denied");
             }
         } catch (const exception& e) {
             c.response = frame(FAIL, string(e.what()).substr(0, 900));
@@ -338,6 +338,10 @@ struct MysqlRuntime {
 };
 
 int main(int argc, char** argv) try {
+    if (argc == 2 && (string(argv[1]) == "--version" || string(argv[1]) == "-v")) {
+        cout << "face_server " << FACE_VERSION << endl;
+        return 0;
+    }
     umask(0077);
     MysqlRuntime mysql;
     if (argc == 3 && string(argv[1]) == "--admin") {
@@ -352,9 +356,9 @@ int main(int argc, char** argv) try {
         string flag = argv[2];
         if (flag == "--pdf-cosine") match_mode = MatchMode::pdf_cosine;
         else if (flag == "--calibrated-cosine") match_mode = MatchMode::calibrated_cosine;
-        else throw runtime_error("参数错误");
+        else throw runtime_error("invalid arguments");
     } else if (argc > 3) {
-        throw runtime_error("参数错误");
+        throw runtime_error("invalid arguments");
     }
     int port = argc > 1 ? port_number(argv[1]) : 9090;
     int img_workers = env_int("FACE_IMG_WORKERS", 4, 1, 16);
@@ -365,10 +369,10 @@ int main(int argc, char** argv) try {
     int singleton = open(".state/server.lock", O_CREAT | O_RDWR, 0600);
     Fd singleton_owner(singleton);
     if (singleton < 0 || flock(singleton, LOCK_EX | LOCK_NB))
-        throw runtime_error("项目目录未初始化或服务已启动");
+        throw runtime_error("workspace uninitialized or server already running");
 
     Fd stop_fd(eventfd(0, EFD_NONBLOCK | EFD_CLOEXEC));
-    if (stop_fd.value < 0) throw runtime_error("eventfd 初始化失败");
+    if (stop_fd.value < 0) throw runtime_error("eventfd initialization failed");
     shutdown_event_fd.store(stop_fd.value, memory_order_release);
     struct sigaction sa{};
     sa.sa_handler = finish_signal;
@@ -390,9 +394,9 @@ int main(int argc, char** argv) try {
     addr.sin_family = AF_INET;
     addr.sin_port = htons(static_cast<uint16_t>(port));
     if (inet_pton(AF_INET, bind_host.c_str(), &addr.sin_addr) != 1)
-        throw runtime_error("监听地址错误");
+        throw runtime_error("invalid bind address");
     if (ep < 0 || bind(listener, reinterpret_cast<sockaddr*>(&addr), sizeof addr) || listen(listener, 128))
-        throw runtime_error("监听失败");
+        throw runtime_error("listen failed");
 
     auto watch = [&](int fd) {
         epoll_event e{};
@@ -402,7 +406,7 @@ int main(int argc, char** argv) try {
     };
     Mailbox box;
     if (!watch(listener) || !watch(box.wake.value) || !watch(stop_fd.value))
-        throw runtime_error("epoll 初始化失败");
+        throw runtime_error("epoll initialization failed");
 
     unordered_map<int, Request> pending;
     auto detach = [&](int fd) { epoll_ctl(ep, EPOLL_CTL_DEL, fd, nullptr); };
@@ -449,7 +453,7 @@ int main(int argc, char** argv) try {
                     auto action = handle(r, t);
                     if (action == Action::done) r.closing = true;
                     if (action == Action::control) {
-                        if (!submit_control(control, box, fd, r, t)) throw runtime_error("认证队列已满");
+                        if (!submit_control(control, box, fd, r, t)) throw runtime_error("auth queue full");
                         detach(fd);
                         r.waiting = true;
                         return;
@@ -458,17 +462,17 @@ int main(int argc, char** argv) try {
                         detach(fd);
                         auto node = pending.extract(it);
                         if (!dispatch(fd, node.mapped(), pool)) {
-                            if (!watch(fd)) { reject(fd, "队列已满或扫码繁忙"); return; }
+                            if (!watch(fd)) { reject(fd, "queue full or scan busy"); return; }
                             auto& refused = pending.try_emplace(fd).first->second;
                             refused.seq = ++serial;
                             refused.closing = true;
-                            refused.output = frame(FAIL, "队列已满或扫码繁忙");
+                            refused.output = frame(FAIL, "queue full or scan busy");
                             epoll_event writable{};
                             writable.events = EPOLLOUT;
                             writable.data.fd = fd;
                             if (epoll_ctl(ep, EPOLL_CTL_MOD, fd, &writable)) {
                                 pending.erase(fd);
-                                reject(fd, "队列已满或扫码繁忙");
+                                reject(fd, "queue full or scan busy");
                             }
                         }
                         return;
@@ -488,7 +492,7 @@ int main(int argc, char** argv) try {
         while (!stopping.load(memory_order_acquire)) {
             epoll_event events[64];
             int n = epoll_wait(ep, events, 64, 200);
-            if (n < 0 && errno != EINTR) throw runtime_error("epoll_wait 失败");
+            if (n < 0 && errno != EINTR) throw runtime_error("epoll_wait failed");
             for (int i = 0; i < n; i++) {
                 int fd = events[i].data.fd;
                 if (fd == stop_fd.value) {
@@ -501,7 +505,7 @@ int main(int argc, char** argv) try {
                         int c = accept4(fd, nullptr, nullptr, SOCK_NONBLOCK | SOCK_CLOEXEC);
                         if (c < 0) break;
                         if (pending.size() >= 256 || !watch(c)) {
-                            reject(c, "连接已满");
+                            reject(c, "connection limit reached");
                             continue;
                         }
                         pending.try_emplace(c).first->second.seq = ++serial;
@@ -516,7 +520,7 @@ int main(int argc, char** argv) try {
                         r.waiting = false;
                         if (!watch(c.fd)) {
                             pending.erase(it);
-                            reject(c.fd, "连接恢复失败");
+                            reject(c.fd, "failed to resume connection");
                             continue;
                         }
                         r.user = move(c.user);
@@ -524,7 +528,7 @@ int main(int argc, char** argv) try {
                             try { queue_token(r, c.upload); }
                             catch (const exception&) {
                                 r.closing = true;
-                                r.output = frame(FAIL, "生成令牌失败");
+                                r.output = frame(FAIL, "token generation failed");
                             }
                         } else {
                             r.closing = true;
@@ -544,7 +548,7 @@ int main(int argc, char** argv) try {
                     continue;
                 }
                 int fd = it->first;
-                if (r.output.empty()) reject(fd, "连接超时");
+                if (r.output.empty()) reject(fd, "connection timeout");
                 else {
                     detach(fd);
                     close(fd);

@@ -35,5 +35,6 @@ __pycache__/
 /asan/
 /tsan/
 /results/audit-v09/
+/results/audit-v10/
 *.bak*
 *.html

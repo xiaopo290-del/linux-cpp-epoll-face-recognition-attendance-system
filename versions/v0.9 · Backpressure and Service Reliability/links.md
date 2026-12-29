@@ -7,4 +7,4 @@ In the 42-upload regression, eight requests received a queue-full response. The 
 - [results/v0.9/regression.log](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/blob/v0.9/results/v0.9/regression.log)
 - [src/server.cpp](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/blob/v0.9/src/server.cpp)
 
-[All nine milestones](../) · [Project history](../../README.md#version-history)
+[All ten milestones](../) · [Next: v1.0](../v1.0%20%C2%B7%20Prepared%20Statements%2C%20Parallel%20ResNet%20and%20Benchmarks/links.md) · [Project history](../../README.md#version-history)

@@ -14,7 +14,7 @@ export VERIFY_BUILD=$mode
 cmake -S . -B "$mode" -DCMAKE_BUILD_TYPE=Release -DFACE_ASAN=OFF -DFACE_TSAN=OFF "${opts[@]}"
 cmake --build "$mode" -j2
 "$mode/test_io"
-# 临时实例与平时演示的 MySQL、特征文件和账号隔离。
+# Isolate the temporary test MySQL instance, features, and accounts from the local demo state.
 python3 - <<'PY'
 import tempfile, subprocess, os, pathlib
 root=pathlib.Path.cwd()

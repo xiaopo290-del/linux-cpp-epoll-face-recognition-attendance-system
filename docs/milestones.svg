@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
-<title id="title">Facial recognition attendance on Linux • v0.1 to v0.9</title>
-<desc id="desc">Nine tagged milestones, from TCP sockets and TLV framing to service reliability, with implementation details and Git commit IDs.</desc>
-<rect x="0" y="0" width="1600" height="900" fill="#091625" rx="0"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="960" viewBox="0 0 1600 960" role="img" aria-labelledby="title desc">
+<title id="title">Facial recognition attendance on Linux • v0.1 to v1.0</title>
+<desc id="desc">Ten tagged milestones, from TCP sockets and TLV framing to prepared statements, lock-free parallel ResNet, and concurrency benchmarks.</desc>
+<rect x="0" y="0" width="1600" height="960" fill="#091625" rx="0"/>
 <rect x="0" y="0" width="1600" height="6" fill="#63E4DB" rx="0"/>
 <circle cx="1152" cy="33" r="1" fill="#25415B"/>
 <circle cx="1152" cy="52" r="1" fill="#25415B"/>
@@ -206,7 +206,7 @@
 <text x="328" y="226" font-family="Consolas, monospace" font-weight="600" font-size="19" fill="#ADBFD6">ENGINEERING MILESTONE</text>
 <text x="964" y="226" font-family="Consolas, monospace" font-weight="600" font-size="19" fill="#ADBFD6">IMPLEMENTATION OR RESULT</text>
 <text x="1390" y="226" font-family="Consolas, monospace" font-weight="600" font-size="19" fill="#ADBFD6">COMMIT</text>
-<polyline fill="none" stroke="#397799" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="88,280 88,784"/>
+<polyline fill="none" stroke="#397799" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" points="88,280 88,847"/>
 <g id="version-0-1">
 <polyline fill="none" stroke="#243A50" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" points="112,310 1542,310"/>
 <circle cx="88" cy="279" r="9" fill="#82BCFF"/>
@@ -280,15 +280,24 @@
 <text x="1390" y="729" font-family="Consolas, monospace" font-weight="400" font-size="23" fill="#82BCFF">4c5a834</text>
 </g>
 <g id="version-0-9">
-<rect x="56" y="753" width="1488" height="60" fill="#10353E" rx="7"/>
-<circle cx="88" cy="783" r="9" fill="#63E4DB"/>
-<circle cx="88" cy="783" r="5" fill="#F5FAFF"/>
-<text x="116" y="792" font-family="Consolas, monospace" font-weight="600" font-size="28" fill="#63E4DB">v0.9</text>
+<polyline fill="none" stroke="#243A50" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" points="112,814 1542,814"/>
+<circle cx="88" cy="783" r="9" fill="#82BCFF"/>
+<circle cx="88" cy="783" r="5" fill="#091625"/>
+<text x="116" y="792" font-family="Consolas, monospace" font-weight="600" font-size="28" fill="#82BCFF">v0.9</text>
 <text x="328" y="792" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="26" fill="#F5FAFF">Backpressure and Service Reliability</text>
 <text x="964" y="792" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="24" fill="#D5E2EF">42 uploads · 8 busy replies</text>
-<text x="1390" y="792" font-family="Consolas, monospace" font-weight="400" font-size="23" fill="#63E4DB">95a48fe</text>
+<text x="1390" y="792" font-family="Consolas, monospace" font-weight="400" font-size="23" fill="#82BCFF">95a48fe</text>
 </g>
-<rect x="69" y="851" width="26" height="3" fill="#63E4DB" rx="0"/>
-<text x="115" y="860" font-family="Consolas, monospace" font-weight="400" font-size="20" fill="#ADBFD6">github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system</text>
-<text x="1350" y="860" font-family="Consolas, monospace" font-weight="600" font-size="22" fill="#63E4DB">v0.1 — v0.9</text>
+<g id="version-1-0">
+<rect x="56" y="816" width="1488" height="60" fill="#10353E" rx="7"/>
+<circle cx="88" cy="846" r="9" fill="#63E4DB"/>
+<circle cx="88" cy="846" r="5" fill="#F5FAFF"/>
+<text x="116" y="855" font-family="Consolas, monospace" font-weight="600" font-size="28" fill="#63E4DB">v1.0</text>
+<text x="328" y="855" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="26" fill="#F5FAFF">Prepared Statements &amp; Parallel ResNet</text>
+<text x="964" y="855" font-family="Segoe UI, Arial, sans-serif" font-weight="400" font-size="24" fill="#D5E2EF">2.71x CV · 2.07x DB · 99.22% CV</text>
+<text x="1390" y="855" font-family="Consolas, monospace" font-weight="400" font-size="23" fill="#63E4DB">f6e0c89</text>
+</g>
+<rect x="69" y="914" width="26" height="3" fill="#63E4DB" rx="0"/>
+<text x="115" y="923" font-family="Consolas, monospace" font-weight="400" font-size="20" fill="#ADBFD6">github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system</text>
+<text x="1350" y="923" font-family="Consolas, monospace" font-weight="600" font-size="22" fill="#63E4DB">v0.1 — v1.0</text>
 </svg>

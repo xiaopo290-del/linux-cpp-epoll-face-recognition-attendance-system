@@ -7,4 +7,4 @@ The schema links users, feature paths and attendance records. This milestone def
 - [sql/schema.sql](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/blob/v0.2/sql/schema.sql)
 - [src/db.cpp](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/blob/v0.2/src/db.cpp)
 
-[All nine milestones](../) · [Project history](../../README.md#version-history)
+[All ten milestones](../) · [Project history](../../README.md#version-history)

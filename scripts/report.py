@@ -1,4 +1,4 @@
-"""逐行检查 LFW 结果，按配对算分。"""
+"""Validate LFW evaluation CSV row by row and print per-pair verification metrics."""
 import csv,sys,collections,struct
 from audit_lfw import check_status
 threshold=struct.unpack('f',struct.pack('f',0.6))[0]

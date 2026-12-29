@@ -47,7 +47,7 @@ bool is_serial_net_mode() {
 static void check_header(const std::vector<unsigned char>& b) {
     auto check=[](uint64_t w,uint64_t h){
         if(!w || !h || w>8192 || h>8192 || w*h>16000000)
-            throw std::runtime_error("图片尺寸超限 (8192 每边，1600 万像素)");
+            throw std::runtime_error("image dimensions exceed limit (8192 per side, 16M pixels)");
     };
     auto u16=[&](size_t p){return (unsigned(b[p])<<8)|b[p+1];};
     if(b.size()>=33 && !std::memcmp(b.data(),"\x89PNG\r\n\x1a\n",8) &&
@@ -72,7 +72,7 @@ static void check_header(const std::vector<unsigned char>& b) {
             p+=size;
         }
     }
-    throw std::runtime_error("图片解码失败，请使用 JPEG 或 PNG");
+    throw std::runtime_error("image decode failed; use JPEG or PNG");
 }
 
 void load_models() {
@@ -89,7 +89,7 @@ void load_models() {
 Feature extract(const std::vector<unsigned char>& bytes) {
     check_header(bytes);
     cv::Mat rgb=cv::imdecode(bytes,cv::IMREAD_COLOR);
-    if(rgb.empty()) throw std::runtime_error("图片解码失败");
+    if(rgb.empty()) throw std::runtime_error("image decode failed");
     double scale=900.0/std::max(rgb.cols,rgb.rows);
     if(scale<1) cv::resize(rgb,rgb,{},scale,scale,cv::INTER_AREA);
     cv::Mat gray;
@@ -107,7 +107,7 @@ Feature extract(const std::vector<unsigned char>& bytes) {
     auto faces=detector(mono);
     if(faces.size()!=1) throw FaceCountError(faces.size());
     auto shape=predictor(img,faces.front());
-    if(shape.num_parts()!=68) throw std::runtime_error("需要 68 点模型");
+    if(shape.num_parts()!=68) throw std::runtime_error("68-point shape model required");
     Feature out;
     for(int i=0;i<68;i++){
         out.points[2*i]=shape.part(i).x();
@@ -141,7 +141,7 @@ static float cosine_n(const float* p,const float* q,int n){
     for(int i=0;i<n;i++) {
         dot+=p[i]*q[i]; aa+=p[i]*p[i]; bb+=q[i]*q[i];
     }
-    if(aa*bb<=0) throw std::runtime_error("无效特征");
+    if(aa*bb<=0) throw std::runtime_error("invalid feature vector");
     return dot/std::sqrt(aa*bb);
 }
 float cosine128(const Embedding& a,const Embedding& b){return cosine_n(a.data(),b.data(),128);}

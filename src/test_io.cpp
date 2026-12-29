@@ -13,7 +13,7 @@ int main() try {
     std::string bytes(262144,'a');
     bool timed_out=false;
     try {send_all(sender.value,bytes,80);}
-    catch(const std::runtime_error& e){timed_out=std::string(e.what())=="发送超时";}
+    catch(const std::runtime_error& e){timed_out=std::string(e.what())=="send timeout";}
     if(!timed_out) return 4;
     char buf[8192];
     while(recv(reader.value,buf,sizeof buf,0)>0){}

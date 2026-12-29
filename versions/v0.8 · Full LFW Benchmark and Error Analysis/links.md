@@ -7,4 +7,4 @@ Among 6,000 attempted pairs, 5,335 were correct, 56 were incorrect and 609 were 
 - [results/metrics.json](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/blob/v0.8/results/metrics.json)
 - [results/review_cases.csv](https://github.com/xiaopo290-del/linux-cpp-epoll-face-recognition-attendance-system/blob/v0.8/results/review_cases.csv)
 
-[All nine milestones](../) · [Project history](../../README.md#version-history)
+[All ten milestones](../) · [Project history](../../README.md#version-history)

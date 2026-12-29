@@ -27,7 +27,7 @@ inline int port_number(const std::string& s) {
     int p=0;
     auto result=std::from_chars(s.data(),s.data()+s.size(),p);
     if(result.ec!=std::errc{} || result.ptr!=s.data()+s.size() || p<1 || p>65535)
-        throw std::runtime_error("端口错误");
+        throw std::runtime_error("invalid port");
     return p;
 }
 enum Type {
@@ -39,7 +39,7 @@ struct Train { int32_t type; int32_t length; char value[1000]; };
 static_assert(sizeof(int32_t)==4);
 constexpr size_t limit=4*1024*1024;
 inline std::string frame(int type, const std::string& payload) {
-    if (payload.size()>1000) throw std::runtime_error("单帧超长");
+    if (payload.size()>1000) throw std::runtime_error("frame payload exceeds 1000 bytes");
     const uint32_t header[]={htonl(static_cast<uint32_t>(type)),
                              htonl(static_cast<uint32_t>(payload.size()))};
     return std::string(reinterpret_cast<const char*>(header),sizeof header)+payload;
@@ -49,7 +49,7 @@ inline bool parse(std::string& in,Train& t) {
     if (in.size()<sizeof head) return false;
     memcpy(head,in.data(),sizeof head);
     const uint32_t length=ntohl(head[1]);
-    if (length>sizeof t.value) throw std::runtime_error("非法 TLV 长度");
+    if (length>sizeof t.value) throw std::runtime_error("invalid TLV length");
     t.type=static_cast<int32_t>(ntohl(head[0]));
     t.length=static_cast<int32_t>(length);
     if (in.size()<sizeof head+length) return false;
@@ -62,18 +62,18 @@ inline void send_all(int fd,const std::string& s,int wait_ms=5000) {
     auto end=steady_clock::now()+milliseconds(wait_ms);
     for(size_t n=0;n<s.size();) {
         auto remaining=duration_cast<milliseconds>(end-steady_clock::now()).count();
-        if(remaining<=0) throw std::runtime_error("发送超时");
+        if(remaining<=0) throw std::runtime_error("send timeout");
         auto r=send(fd,s.data()+n,s.size()-n,MSG_NOSIGNAL|MSG_DONTWAIT);
         if(r<0 && (errno==EAGAIN || errno==EWOULDBLOCK)){
             pollfd p{fd,POLLOUT,0};
             int ready=poll(&p,1,static_cast<int>(remaining));
             if(ready<0 && errno==EINTR) continue;
-            if(!ready) throw std::runtime_error("发送超时");
-            if(ready<0 || !(p.revents&POLLOUT)) throw std::runtime_error("发送失败");
+            if(!ready) throw std::runtime_error("send timeout");
+            if(ready<0 || !(p.revents&POLLOUT)) throw std::runtime_error("send failed");
             continue;
         }
         if(r<0 && errno==EINTR) continue;
-        if(r<=0) throw std::runtime_error("发送失败");
+        if(r<=0) throw std::runtime_error("send failed");
         n+=r;
     }
 }
@@ -83,7 +83,7 @@ inline Train receive(int fd,std::string& in) {
         char buf[16384];
         auto n=recv(fd,buf,sizeof buf,0);
         if(n<0 && errno==EINTR) continue;
-        if(n<=0) throw std::runtime_error("连接中断或超时");
+        if(n<=0) throw std::runtime_error("connection closed or timed out");
         in.append(buf,n);
     }
     return t;

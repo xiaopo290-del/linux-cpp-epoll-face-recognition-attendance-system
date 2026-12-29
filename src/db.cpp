@@ -46,9 +46,9 @@ MYSQL* open_mysql_conn() {
     const char* user = getenv("FACE_USER");
     const char* db = getenv("FACE_DB");
     if (!pass || !sock || !user || !db)
-        throw runtime_error("请先启动项目数据库并加载 env.sh");
+        throw runtime_error("start MySQL and source scripts/env.sh first");
     MYSQL* c = mysql_init(nullptr);
-    if (!c) throw runtime_error("数据库操作失败");
+    if (!c) throw runtime_error("database operation failed");
     unsigned seconds = 5;
     mysql_options(c, MYSQL_OPT_CONNECT_TIMEOUT, &seconds);
     mysql_options(c, MYSQL_OPT_READ_TIMEOUT, &seconds);
@@ -56,12 +56,12 @@ MYSQL* open_mysql_conn() {
     if (!mysql_real_connect(c, "localhost", user, pass, db, 0, sock, 0)) {
         cerr << "mysql connect error " << mysql_errno(c) << endl;
         mysql_close(c);
-        throw runtime_error("数据库操作失败");
+        throw runtime_error("database operation failed");
     }
     if (mysql_query(c, "SET SESSION innodb_lock_wait_timeout=4")) {
         cerr << "mysql init error " << mysql_errno(c) << endl;
         mysql_close(c);
-        throw runtime_error("数据库操作失败");
+        throw runtime_error("database operation failed");
     }
     return c;
 }
@@ -85,7 +85,7 @@ public:
                 configured = true;
             }
             cv.wait(lk, [&] { return closed || !idle.empty() || active < max_conns; });
-            if (closed) throw runtime_error("数据库操作失败");
+            if (closed) throw runtime_error("database operation failed");
             if (!idle.empty()) {
                 conn = idle.back();
                 idle.pop_back();
@@ -165,7 +165,7 @@ struct PooledDb {
             unsigned err = mysql_errno(c);
             if (err >= 2000) healthy = false;
             cerr << "mysql error " << err << endl;
-            throw runtime_error("数据库操作失败");
+            throw runtime_error("database operation failed");
         }
     }
 };
@@ -177,7 +177,7 @@ struct Stmt {
 
     Stmt(PooledDb& db, const char* sql)
         : conn(db.c), s(mysql_stmt_init(db.c)), healthy_flag(&db.healthy) {
-        if (!s) throw runtime_error("数据库操作失败");
+        if (!s) throw runtime_error("database operation failed");
         if (mysql_stmt_prepare(s, sql, static_cast<unsigned long>(strlen(sql))) != 0) {
             fail();
         }
@@ -193,9 +193,9 @@ struct Stmt {
         const char* msg = mysql_stmt_error(s);
         if (err >= 2000) *healthy_flag = false;
         if (creating && err == 1062 && msg && strstr(msg, "username"))
-            throw runtime_error("用户名已存在");
+            throw runtime_error("username already exists");
         cerr << "mysql stmt error " << err << endl;
-        throw runtime_error("数据库操作失败");
+        throw runtime_error("database operation failed");
     }
 
     void execute(MYSQL_BIND* params, bool creating = false) {
@@ -247,7 +247,7 @@ string hash_pass(const string& p, const string& salt) {
     string out = (h && h[0] != '*') ? string(h) : string();
     OPENSSL_cleanse(&data, sizeof data);
     cleanse_string(setting);
-    if (out.empty()) throw runtime_error("密码处理失败");
+    if (out.empty()) throw runtime_error("password hashing failed");
     return out;
 }
 
@@ -283,13 +283,13 @@ void db_pool_shutdown() { pool().shutdown(); }
 
 void check_password(const string& p) {
     if (p.empty() || p.size() > 100 || p.find(char(0)) != string::npos)
-        throw runtime_error("密码长度应为 1 到 100 字节");
+        throw runtime_error("password length must be 1 to 100 bytes");
 }
 
 void check_username(const string& name) {
     if (name.empty() || name.size() > 50 ||
         name.find_first_not_of("0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ_-") != string::npos)
-        throw runtime_error("用户名应为 1 至 50 位字母、数字、下划线或短横线");
+        throw runtime_error("username must be 1 to 50 ASCII letters, digits, underscores, or hyphens");
 }
 
 string random_hex(size_t bytes) {
@@ -297,7 +297,7 @@ string random_hex(size_t bytes) {
     s.reserve(bytes * 2);
     for (size_t i = 0; i < bytes; i++) {
         unsigned char b = 0;
-        if (getrandom(&b, 1, 0) != 1) throw runtime_error("随机数生成失败");
+        if (getrandom(&b, 1, 0) != 1) throw runtime_error("random number generation failed");
         s += "0123456789abcdef"[b >> 4];
         s += "0123456789abcdef"[b & 15];
     }
@@ -313,7 +313,7 @@ void check_available(const string& name) {
     bind_str_in(p, name, l_name);
     st.execute(&p);
     st.store_result();
-    if (mysql_stmt_num_rows(st.s) > 0) throw runtime_error("用户名已存在");
+    if (mysql_stmt_num_rows(st.s) > 0) throw runtime_error("username already exists");
 }
 
 void make_admin(const string& name, const string& pass) {
@@ -376,7 +376,7 @@ User login(const string& name, const string& pass) {
     int cmp = CRYPTO_memcmp(supplied.data(), expected.data(), 121);
     cleanse_string(supplied);
     cleanse_string(expected);
-    if (cmp != 0 || !found) throw runtime_error("登录失败");
+    if (cmp != 0 || !found) throw runtime_error("login failed");
     return {static_cast<Id>(uid), name, is_adm != 0};
 }
 
@@ -389,25 +389,25 @@ Record enroll(const string& name, const string& pass, const Feature& f) {
     static_assert(sizeof(Feature) == 264 * sizeof(float));
     string tmp = path + ".tmp.XXXXXX";
     int fd = mkstemp(tmp.data());
-    if (fd < 0) throw runtime_error("特征临时文件创建失败");
+    if (fd < 0) throw runtime_error("failed to create temporary feature file");
     bool published = false, committing = false;
     try {
         for (size_t sent = 0; sent < sizeof f;) {
             auto n = write(fd, reinterpret_cast<const char*>(&f) + sent, sizeof f - sent);
             if (n < 0 && errno == EINTR) continue;
-            if (n <= 0) throw runtime_error("特征文件写入失败");
+            if (n <= 0) throw runtime_error("failed to write feature file");
             sent += static_cast<size_t>(n);
         }
-        if (fsync(fd)) throw runtime_error("特征文件同步失败");
+        if (fsync(fd)) throw runtime_error("failed to fsync feature file");
         int rc = close(fd);
         fd = -1;
-        if (rc || rename(tmp.c_str(), path.c_str())) throw runtime_error("特征文件发布失败");
+        if (rc || rename(tmp.c_str(), path.c_str())) throw runtime_error("failed to publish feature file");
         published = true;
         int dir = open(".state/f", O_RDONLY | O_DIRECTORY | O_CLOEXEC);
-        if (dir < 0) throw runtime_error("特征目录打开失败");
+        if (dir < 0) throw runtime_error("failed to open feature directory");
         rc = fsync(dir);
         close(dir);
-        if (rc) throw runtime_error("特征目录同步失败");
+        if (rc) throw runtime_error("failed to fsync feature directory");
 
         Stmt st(db, "INSERT INTO face_features(user_id,feature_path,feature_blob) VALUES(?,?,?)");
         MYSQL_BIND params[3]{};
@@ -575,7 +575,7 @@ string history(Id id) {
 
 string edit_time(const string& value) {
     const auto sep = value.find(' ');
-    const char* bad = "格式为 记录编号 YYYY-MM-DD HH:MM:SS";
+    const char* bad = "expected format: <record_id> YYYY-MM-DD HH:MM:SS";
     if (sep == string::npos || !sep || value.size() != sep + 20) throw runtime_error(bad);
     Id id = 0;
     auto parsed = from_chars(value.data(), value.data() + sep, id);
@@ -589,7 +589,7 @@ string edit_time(const string& value) {
     if (y % 4 == 0 && (y % 100 != 0 || y % 400 == 0)) days[2]++;
     if (y < 1970 || y > 2038 || m < 1 || m > 12 || day < 1 || day > days[m] ||
         num(11) > 23 || num(14) > 59 || num(17) > 59)
-        throw runtime_error("非法日期时间");
+        throw runtime_error("invalid timestamp");
 
     PooledDb db;
     db.exec_simple("START TRANSACTION");
@@ -612,7 +612,7 @@ string edit_time(const string& value) {
         out.is_null = &n0;
         if (mysql_stmt_bind_result(st.s, &out) != 0) st.fail();
         int rc = mysql_stmt_fetch(st.s);
-        if (rc == MYSQL_NO_DATA) throw runtime_error("记录不存在");
+        if (rc == MYSQL_NO_DATA) throw runtime_error("record not found");
         if (rc != 0) st.fail();
         bool same = (!n0 && string(cur_buf, l_cur) == stamp);
         if (!same) {
