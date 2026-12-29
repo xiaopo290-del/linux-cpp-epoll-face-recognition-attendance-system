@@ -3,13 +3,18 @@
 /.deps/
 /build/
 /cmake-build-*/
+*.o
+*.a
+*.so
+*.out
 
-# Downloaded models and photographs
+# Downloaded models, binaries and photographs
 /models/
 /samples/
 /test_images/
 /lfw/
 *.dat
+*.bin
 *.npy
 *.npz
 *.tgz
@@ -17,7 +22,7 @@
 *.bz2
 *.zip
 
-# Local study materials and generated files
+# Local study materials, secrets and generated files
 /error-experience/
 __pycache__/
 *.py[cod]
@@ -30,3 +35,5 @@ __pycache__/
 /asan/
 /tsan/
 /results/audit-v09/
+*.bak*
+*.html

@@ -37,7 +37,7 @@ string image_data(const string& path) {
 }
 int main(int argc,char** argv) try {
     string cmd=argc>1?argv[1]:"ping";
-    string host="127.0.0.1";
+    string host=host_address();
     int port=getenv("FACE_PORT")?port_number(getenv("FACE_PORT")):9090;
     bool login=cmd=="punch"||cmd=="mine"||cmd=="all"||cmd=="edit";
     bool reg=cmd=="register",scan=cmd=="scan";

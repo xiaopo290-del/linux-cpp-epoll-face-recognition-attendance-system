@@ -8,6 +8,7 @@ using Id=std::uint64_t;
 struct User { Id id; std::string name; bool admin; };
 struct Record { User user; Embedding embedding; };
 using Records=std::unordered_map<Id,Record>;
+void db_pool_shutdown();
 void check_password(const std::string& password);
 void check_available(const std::string& name);
 std::string random_hex(size_t bytes);

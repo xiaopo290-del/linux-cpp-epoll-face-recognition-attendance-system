@@ -4,19 +4,29 @@
 #include <dlib/image_processing.h>
 #include <opencv2/imgcodecs.hpp>
 #include <opencv2/imgproc.hpp>
+#include <algorithm>
 #include <mutex>
 #include <cmath>
 #include <filesystem>
 #include <cstdlib>
+#include <cstdint>
 #include <cstring>
 
 namespace {
 using namespace dlib;
-// 网络层来自 dlib 官方公共领域示例 dnn_face_recognition_ex.cpp
 #include "resnet.inc"
 shape_predictor predictor;
-anet_type net;
-std::mutex net_lock;
+
+anet_type load_resnet() {
+    anet_type net;
+    dlib::deserialize(model_path("resnet.dat")) >> net;
+    return net;
+}
+
+anet_type& shared_net() {
+    static anet_type net=load_resnet();
+    return net;
+}
 }
 
 std::string model_path(const char* filename) {
@@ -26,7 +36,14 @@ std::string model_path(const char* filename) {
     return (exe.parent_path().parent_path()/"models"/filename).string();
 }
 
-// The service only accepts JPEG and PNG. Reject oversized rasters before allocation.
+bool is_serial_net_mode() {
+    static const bool serial=[] {
+        const char* value=std::getenv("FACE_SERIAL_NET");
+        return value && std::strcmp(value,"1")==0;
+    }();
+    return serial;
+}
+
 static void check_header(const std::vector<unsigned char>& b) {
     auto check=[](uint64_t w,uint64_t h){
         if(!w || !h || w>8192 || h>8192 || w*h>16000000)
@@ -59,10 +76,14 @@ static void check_header(const std::vector<unsigned char>& b) {
 }
 
 void load_models() {
-    // Parallelism belongs to the application workers, not a nested TBB pool.
     cv::setNumThreads(0);
     dlib::deserialize(model_path("shape.dat")) >> predictor;
-    dlib::deserialize(model_path("resnet.dat")) >> net;
+    if(is_serial_net_mode()) {
+        (void)shared_net();
+    } else {
+        // Validate model files at startup; worker threads load thread-local instances lazily.
+        (void)load_resnet();
+    }
 }
 
 Feature extract(const std::vector<unsigned char>& bytes) {
@@ -94,10 +115,18 @@ Feature extract(const std::vector<unsigned char>& bytes) {
     }
     dlib::matrix<dlib::rgb_pixel> chip;
     dlib::extract_image_chip(img,dlib::get_face_chip_details(shape,150,0.25),chip);
-    // net 会复用内部缓冲区。解码和检测并行，推理阶段加锁。
-    std::lock_guard<std::mutex> guard(net_lock);
-    auto v=net(chip);
-    for(int i=0;i<128;i++) out.embedding[i]=v(i);
+    auto infer=[&](anet_type& net) {
+        const auto& v=net(chip);
+        for(int i=0;i<128;i++) out.embedding[i]=v(i);
+    };
+    if(is_serial_net_mode()) {
+        static std::mutex serial_mutex;
+        std::lock_guard<std::mutex> guard(serial_mutex);
+        infer(shared_net());
+    } else {
+        thread_local anet_type net=load_resnet();
+        infer(net);
+    }
     return out;
 }
 

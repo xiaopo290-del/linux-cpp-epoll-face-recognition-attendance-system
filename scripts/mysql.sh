@@ -41,4 +41,17 @@ fi
 if [[ $("${admin[@]}" -NB -e "SELECT IS_NULLABLE FROM information_schema.columns WHERE table_schema='face_lab' AND table_name='attendance' AND column_name='check_time'") == YES ]]; then
   "${admin[@]}" face_lab -e 'ALTER TABLE attendance MODIFY check_time TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP'
 fi
+if [[ $("${admin[@]}" -NB -e "SELECT COUNT(*) FROM information_schema.columns WHERE table_schema='face_lab' AND table_name='user_info' AND column_name='role'") == 0 ]]; then
+  "${admin[@]}" face_lab -e "ALTER TABLE user_info ADD COLUMN role ENUM('normal','admin') NOT NULL DEFAULT 'normal'"
+  "${admin[@]}" face_lab -e "UPDATE user_info SET role = IF(is_admin=1, 'admin', 'normal')"
+fi
+if [[ $("${admin[@]}" -NB -e "SELECT CHARACTER_MAXIMUM_LENGTH FROM information_schema.columns WHERE table_schema='face_lab' AND table_name='face_features' AND column_name='feature_path'") -lt 255 ]]; then
+  "${admin[@]}" face_lab -e 'ALTER TABLE face_features MODIFY feature_path VARCHAR(255) NOT NULL'
+fi
+if [[ $("${admin[@]}" -NB -e "SELECT COUNT(*) FROM information_schema.columns WHERE table_schema='face_lab' AND table_name='face_features' AND column_name='feature_blob'") == 0 ]]; then
+  "${admin[@]}" face_lab -e 'ALTER TABLE face_features ADD COLUMN feature_blob BLOB NULL'
+fi
+if [[ $("${admin[@]}" -NB -e "SELECT COUNT(*) FROM information_schema.statistics WHERE table_schema='face_lab' AND table_name='attendance' AND index_name='idx_attendance_user_time'") == 0 ]]; then
+  "${admin[@]}" face_lab -e 'ALTER TABLE attendance ADD INDEX idx_attendance_user_time (user_id, check_time)'
+fi
 echo "MySQL ready"

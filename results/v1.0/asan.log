@@ -1,0 +1,67 @@
+-- The CXX compiler identification is GNU 11.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: <repo>/.deps/usr/bin/g++-11 - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for C++ include pthread.h
+-- Looking for C++ include pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE
+-- Configuring done
+-- Generating done
+-- Build files have been written to: <repo>/asan
+[  7%] Building CXX object CMakeFiles/face_client.dir/src/client.cpp.o
+[ 15%] Building CXX object CMakeFiles/vision.dir/src/vision.cpp.o
+[ 23%] Linking CXX executable face_client
+[ 23%] Built target face_client
+[ 30%] Building CXX object CMakeFiles/test_io.dir/src/test_io.cpp.o
+[ 38%] Linking CXX executable test_io
+[ 38%] Built target test_io
+[ 46%] Linking CXX static library libvision.a
+[ 46%] Built target vision
+[ 61%] Building CXX object CMakeFiles/face_server.dir/src/server.cpp.o
+[ 61%] Building CXX object CMakeFiles/face_extract.dir/src/face_extract.cpp.o
+[ 69%] Linking CXX executable face_extract
+[ 69%] Built target face_extract
+[ 76%] Building CXX object CMakeFiles/lfw_eval.dir/src/lfw_eval.cpp.o
+[ 84%] Linking CXX executable lfw_eval
+[ 92%] Building CXX object CMakeFiles/face_server.dir/src/db.cpp.o
+[ 92%] Built target lfw_eval
+[100%] Linking CXX executable face_server
+[100%] Built target face_server
+poll timeout + delayed drain: 262144 bytes OK
+VERSION()
+8.0.28-0ubuntu4
+MySQL ready
+VERSION()
+8.0.28-0ubuntu4
+MySQL ready
+ready 127.0.0.1:19093 cached=0 rule=euclidean net=parallel workers=4/4
+strict server/client ports and file size OK
+200 split pings, 32 threads, stalled peer and half-close OK
+anonymous scan concurrency cap OK
+TLV >1000, early passwords, bad token, >4 MiB, large PNG, >16KiB half-close + empty gallery OK
+idle timeout 20.05s OK
+500 invalid uploads: decoded/rejected busy 421 79 fd counts 9 9
+mysql stmt error 1644
+post-rename transaction rollback and file cleanup OK
+concurrent same-name registration + preflight rejection OK
+42 concurrent authenticated uploads, queue full replies 6 OK
+registration, duplicate, login, roles, mismatched photo OK
+edit invalid/missing/unchanged/unauthorized OK
+12 concurrent real image jobs + 100 pings, 6 rows each, 12 unique IDs, query/edit OK
+graceful stop OK
+ready 127.0.0.1:19093 cached=2 rule=euclidean net=parallel workers=4/4
+restart and 1:N hit a756dfb8b
+graceful stop OK
+ready 127.0.0.1:19093 cached=2 rule=pdf-cosine net=parallel workers=4/4
+explicit --pdf-cosine OK
+graceful stop OK
+skip missing or corrupt feature id=3
+skip missing or corrupt feature id=5
+ready 127.0.0.1:19093 cached=0 rule=euclidean net=parallel workers=4/4
+corrupt feature isolation OK
+graceful stop OK
+PASS

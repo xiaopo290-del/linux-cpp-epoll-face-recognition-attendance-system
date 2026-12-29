@@ -8,6 +8,7 @@
 #include <cerrno>
 #include <cstring>
 #include <cstdint>
+#include <cstdlib>
 #include <stdexcept>
 #include <string>
 namespace wire {
@@ -18,6 +19,10 @@ struct Fd {
     Fd& operator=(const Fd&)=delete;
     ~Fd(){ if(value>=0) close(value); }
 };
+inline std::string host_address() {
+    const char* host=std::getenv("FACE_HOST");
+    return host && *host ? host : "127.0.0.1";
+}
 inline int port_number(const std::string& s) {
     int p=0;
     auto result=std::from_chars(s.data(),s.data()+s.size(),p);
@@ -30,24 +35,26 @@ enum Type {
     IMAGE_REGISTER_TOKEN, IMAGE_REGISTER, IMAGE_UPLOAD_TOKEN, IMAGE_UPLOAD, NORMAL_QUERY,
     ROOT_QUERY, ROOT_EDIT, PING
 };
-struct Train { int type; int length; char value[1000]; };
-static_assert(sizeof(int)==4);
+struct Train { int32_t type; int32_t length; char value[1000]; };
+static_assert(sizeof(int32_t)==4);
 constexpr size_t limit=4*1024*1024;
 inline std::string frame(int type, const std::string& payload) {
     if (payload.size()>1000) throw std::runtime_error("单帧超长");
-    uint32_t header[]={htonl(type),htonl(payload.size())};
-    return std::string(reinterpret_cast<char*>(header),8)+payload;
+    const uint32_t header[]={htonl(static_cast<uint32_t>(type)),
+                             htonl(static_cast<uint32_t>(payload.size()))};
+    return std::string(reinterpret_cast<const char*>(header),sizeof header)+payload;
 }
-// 可能只有半个包，也可能一次收到多个包。只消费一个完整包。
 inline bool parse(std::string& in,Train& t) {
-    if (in.size()<8) return false;
     uint32_t head[2];
-    memcpy(head,in.data(),8);
-    if (ntohl(head[1])>1000) throw std::runtime_error("非法 TLV 长度");
-    t.type=ntohl(head[0]); t.length=ntohl(head[1]);
-    if (in.size()<8u+t.length) return false;
-    memcpy(t.value,in.data()+8,t.length);
-    in.erase(0,8+t.length);
+    if (in.size()<sizeof head) return false;
+    memcpy(head,in.data(),sizeof head);
+    const uint32_t length=ntohl(head[1]);
+    if (length>sizeof t.value) throw std::runtime_error("非法 TLV 长度");
+    t.type=static_cast<int32_t>(ntohl(head[0]));
+    t.length=static_cast<int32_t>(length);
+    if (in.size()<sizeof head+length) return false;
+    memcpy(t.value,in.data()+sizeof head,length);
+    in.erase(0,sizeof head+length);
     return true;
 }
 inline void send_all(int fd,const std::string& s,int wait_ms=5000) {

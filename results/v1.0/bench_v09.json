@@ -1,0 +1,186 @@
+{
+  "mode": "v09",
+  "runs": [
+    {
+      "label": "v0.9_baseline_2w_serial_no_pool",
+      "ready_line": "ready 127.0.0.1:19191 cached=0 rule=euclidean",
+      "extra_env": {},
+      "proc_start": {
+        "fd_count": 7,
+        "rss_kb": 142080,
+        "rss_mb": 138.75
+      },
+      "ping_sweep": {
+        "1": {
+          "count": 100,
+          "mean_ms": 0.451,
+          "p50_ms": 0.417,
+          "p95_ms": 0.617,
+          "p99_ms": 0.738,
+          "max_ms": 1.956,
+          "qps": 1818.2,
+          "elapsed_s": 0.055
+        },
+        "4": {
+          "count": 100,
+          "mean_ms": 2.397,
+          "p50_ms": 2.214,
+          "p95_ms": 4.438,
+          "p99_ms": 5.236,
+          "max_ms": 5.881,
+          "qps": 1558.52,
+          "elapsed_s": 0.064
+        },
+        "8": {
+          "count": 200,
+          "mean_ms": 5.712,
+          "p50_ms": 5.087,
+          "p95_ms": 12.591,
+          "p99_ms": 15.452,
+          "max_ms": 16.6,
+          "qps": 1318.2,
+          "elapsed_s": 0.152
+        },
+        "16": {
+          "count": 200,
+          "mean_ms": 11.004,
+          "p50_ms": 10.156,
+          "p95_ms": 21.982,
+          "p99_ms": 27.021,
+          "max_ms": 34.564,
+          "qps": 1231.31,
+          "elapsed_s": 0.162
+        },
+        "32": {
+          "count": 200,
+          "mean_ms": 13.242,
+          "p50_ms": 11.542,
+          "p95_ms": 29.156,
+          "p99_ms": 40.784,
+          "max_ms": 54.529,
+          "qps": 1236.17,
+          "elapsed_s": 0.162
+        }
+      },
+      "normal_query_sweep": {
+        "1": {
+          "count": 24,
+          "mean_ms": 6.049,
+          "p50_ms": 5.982,
+          "p95_ms": 6.826,
+          "p99_ms": 7.034,
+          "max_ms": 7.034,
+          "qps": 159.81,
+          "elapsed_s": 0.15
+        },
+        "4": {
+          "count": 64,
+          "mean_ms": 11.81,
+          "p50_ms": 11.782,
+          "p95_ms": 13.888,
+          "p99_ms": 14.328,
+          "max_ms": 14.637,
+          "qps": 325.48,
+          "elapsed_s": 0.197
+        },
+        "8": {
+          "count": 64,
+          "mean_ms": 22.068,
+          "p50_ms": 23.248,
+          "p95_ms": 24.506,
+          "p99_ms": 24.727,
+          "max_ms": 25.346,
+          "qps": 336.2,
+          "elapsed_s": 0.19
+        },
+        "16": {
+          "count": 64,
+          "mean_ms": 41.513,
+          "p50_ms": 45.556,
+          "p95_ms": 49.459,
+          "p99_ms": 50.335,
+          "max_ms": 50.336,
+          "qps": 325.03,
+          "elapsed_s": 0.197
+        }
+      },
+      "punch_1v1_sweep": {
+        "1": {
+          "count": 8,
+          "mean_ms": 414.93,
+          "p50_ms": 414.066,
+          "p95_ms": 442.83,
+          "p99_ms": 442.83,
+          "max_ms": 442.83,
+          "succeeded": 8,
+          "rejected": 0,
+          "qps": 2.41,
+          "elapsed_s": 3.322
+        },
+        "2": {
+          "count": 16,
+          "mean_ms": 748.726,
+          "p50_ms": 762.856,
+          "p95_ms": 812.268,
+          "p99_ms": 844.15,
+          "max_ms": 844.15,
+          "succeeded": 16,
+          "rejected": 0,
+          "qps": 2.59,
+          "elapsed_s": 6.176
+        },
+        "4": {
+          "count": 16,
+          "mean_ms": 1400.781,
+          "p50_ms": 1531.738,
+          "p95_ms": 1573.018,
+          "p99_ms": 1596.715,
+          "max_ms": 1596.715,
+          "succeeded": 16,
+          "rejected": 0,
+          "qps": 2.6,
+          "elapsed_s": 6.159
+        },
+        "8": {
+          "count": 16,
+          "mean_ms": 2396.789,
+          "p50_ms": 3045.534,
+          "p95_ms": 3055.997,
+          "p99_ms": 3079.064,
+          "max_ms": 3079.064,
+          "succeeded": 16,
+          "rejected": 0,
+          "qps": 2.61,
+          "elapsed_s": 6.139
+        }
+      },
+      "isolation_under_heavy_cv": {
+        "background_cv_jobs_completed": 4,
+        "ping_under_load": {
+          "count": 120,
+          "mean_ms": 4.305,
+          "p50_ms": 4.073,
+          "p95_ms": 8.693,
+          "p99_ms": 10.795,
+          "max_ms": 14.031,
+          "qps": 1620.1
+        },
+        "normal_query_under_load": {
+          "count": 32,
+          "mean_ms": 11.598,
+          "p50_ms": 11.577,
+          "p95_ms": 13.729,
+          "p99_ms": 15.836,
+          "max_ms": 15.836,
+          "qps": 319.31
+        }
+      },
+      "proc_end": {
+        "fd_count": 7,
+        "rss_kb": 173648,
+        "rss_mb": 169.58
+      },
+      "shutdown_rc": 0
+    }
+  ]
+}

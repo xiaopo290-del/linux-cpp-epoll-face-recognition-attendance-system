@@ -3,12 +3,14 @@ CREATE TABLE IF NOT EXISTS user_info (
   username VARCHAR(50) CHARACTER SET ascii COLLATE ascii_bin NOT NULL UNIQUE,
   salt VARCHAR(30) NOT NULL,
   encrypted_password VARCHAR(120) NOT NULL,
-  is_admin BOOLEAN NOT NULL DEFAULT 0
+  is_admin BOOLEAN NOT NULL DEFAULT 0,
+  role ENUM('normal','admin') NOT NULL DEFAULT 'normal'
 ) ENGINE=InnoDB;
 CREATE TABLE IF NOT EXISTS face_features (
   id INT AUTO_INCREMENT PRIMARY KEY,
   user_id INT NOT NULL UNIQUE,
-  feature_path VARCHAR(30) NOT NULL,
+  feature_path VARCHAR(255) NOT NULL,
+  feature_blob BLOB NULL,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   FOREIGN KEY (user_id) REFERENCES user_info(id)
 ) ENGINE=InnoDB;
@@ -16,5 +18,6 @@ CREATE TABLE IF NOT EXISTS attendance (
   id INT AUTO_INCREMENT PRIMARY KEY,
   user_id INT NOT NULL,
   check_time TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  INDEX idx_attendance_user_time (user_id, check_time),
   FOREIGN KEY (user_id) REFERENCES user_info(id)
 ) ENGINE=InnoDB;

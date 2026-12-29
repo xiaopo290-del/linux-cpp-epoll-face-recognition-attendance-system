@@ -1,0 +1,10 @@
+VERSION()
+8.0.28-0ubuntu4
+MySQL ready
+[OK] Schema: role=enum('normal','admin'), feature_path=VARCHAR(255), feature_blob=blob, idx_cols=2
+[OK] Dual-Write & Role: admin=admin, normal=normal, blob_len=1056B, sha_match=EXACT
+[OK] SQLi Defense: malicious username/edit payloads rejected, DB untouched
+[OK] Token TTL: expired after 16s with exact token-expired rejection
+[OK] Calibrated Cosine (>=0.9100): same-person PASS (cosine=0.999813), diff-person REJECT
+[OK] Serial/Parallel Toggle: ready 127.0.0.1:19290 cached=1 rule=euclidean net=serial workers=4/4
+V10_VERIFY_PASS

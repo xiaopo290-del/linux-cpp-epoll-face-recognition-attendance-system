@@ -89,6 +89,16 @@
       "change": "Buffer partial writes with EPOLLOUT, move authentication and SQL to a separate pool, validate image headers before decoding, and publish feature files with fsync and atomic rename.",
       "benefit": "A slow connection no longer holds up other clients while waiting to write. Copy-on-write snapshots give 1:1 checks a direct ID lookup. The evaluator records per-image face counts and shares its cache across four processes.",
       "limit": "The server accepts one outstanding anonymous scan to protect the image queue. Shared inference still runs under a mutex. A lost commit acknowledgment requires reconciliation between MySQL and the feature directory."
+    },
+    {
+      "id": "v1.0",
+      "title": "Prepared statements, lock-free parallel ResNet and full concurrency benchmarks",
+      "label": "Parallel ResNet & DbPool",
+      "gain": "2.71x CV & 2.07x DB QPS",
+      "risk": "No web gateway or liveness",
+      "change": "Replaced string queries and per-op connections with [MYSQL_STMT prepared statements and a bounded DbPool](src/db.cpp), widened `feature_path` to `VARCHAR(255)` with 1,056-byte `feature_blob` dual-write and `user_info.role`, eliminated the global ResNet mutex via [thread-local model instances](src/vision.cpp) (with `FACE_SERIAL_NET=1` A/B toggle), and added calibrated cosine (`--calibrated-cosine`), `sigaction`/`eventfd` instant shutdown and 15-second token TTL in [the server](src/server.cpp).",
+      "benefit": "On Ubuntu 22.04 (4 vCPU, 8 GB), 4-client 1:1 check-in throughput jumped 2.71x (2.60 to 7.05 QPS, P99 1,597 to 585 ms) and DB auth+query throughput jumped 2.07x (336.2 to 696.9 QPS). 10-fold CV calibrated cosine (`>= 0.9100`) reached 99.22% accuracy (EER 0.890%, AUC 0.99856) on LFW 6,000 pairs; Release, ASan and TSan all passed.",
+      "limit": "Physical webcam capture, spoof/liveness detection, TLS and an external HTTP/REST gateway layer remain out of scope for the core TCP/TLV service."
     }
   ]
 }
